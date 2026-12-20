@@ -428,16 +428,16 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 |---|---|
 | Prusa MK4 3D printer | 1; PLA and PETG, including matte black PLA for lens mounts |
 | Soldering iron | 1 |
-| Solder | qty? |
+| Solder | plenty |
 | Multimeter | 1 |
-| Hookup wire | about 26 AWG (signals), 18–20 AWG (power), others; qty? |
+| Hookup wire | about 26 AWG (signals), 18–20 AWG (power), others; plenty |
 
 **Hardware**
 | Item | Qty / notes |
 |---|---|
-| M3 brass heat-set inserts | qty? |
-| M3 bolts, various lengths | qty and lengths? |
-| M3 nuts | qty? |
+| M3 brass heat-set inserts | plenty |
+| M3 bolts, various lengths | plenty, various lengths |
+| M3 nuts | plenty |
 | 21700 holders | print from [this design](https://www.printables.com/model/289705-high-current-1865021700-holders-with-integrated-sp); check length against the cells |
 | Breadboards, jumpers, perfboard | several |
 | USB-C cables | 2 |
@@ -450,7 +450,7 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 | Momentary tactile buttons, 12×12 mm | 10 |
 | KCD1 rocker switches (6 A 125 VAC / 3 A 250 VAC) | 8 |
 | Six-pin slide switches | 2 |
-| 3 A blade fuses, standard size | qty? |
+| 3 A blade fuses, standard size | plenty |
 | ST7789 2.0" 240×320 TFT (V1) | 1 |
 | Transistors: PN2222, PN2907, 2N3055, 2N3904, 2N3906, 2N5457, 2N4401, 2N4403 | assorted |
 | Resistors and capacitors | assume all needed values, incl. 39 Ω (bench rig), 22 Ω ½ W, 1000 µF and 470 µF 10 V |
