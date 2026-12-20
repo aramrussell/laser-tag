@@ -65,7 +65,7 @@ Starting values, to be tuned after playtests. They all live in one firmware sett
 
 | Rule | Starting value | From |
 |---|---|---|
-| Health | 100; red bar flashes at 20 or below. Regenerates 1/s (hypothesis) | MVP |
+| Health | 100; red bar flashes at 20 or below. Regenerates 2/s, starting 5 s after the last hit (hypothesis) | MVP |
 | Magazine | 100; green bar flashes at 20 or below | MVP |
 | Reload | 3 s, by button at any time. No auto-reload when empty (hypothesis) | MVP |
 | Shield | 100; blue bar flashes at 20 or below. Active while the button is held. Drains 5/s while active, continuously (not in whole-second steps). Hits from every weapon drain the shield instead of health (hypothesis) | MVP |
@@ -97,6 +97,7 @@ Starting values, to be tuned after playtests. They all live in one firmware sett
 - **Classes:**
   - Medic: more shield and health. Heals teammates and brings them back into the game by shooting them; otherwise the return wait is long. Restricted weapons.
   - Marksman: the only class with the marksman and sniper rifles.
+- **Regen mode** (after the MVP at the earliest): faster health regeneration, but no shield and no firing, extra damage taken, and a cooldown after leaving it so players can't flick in and out.
 - **Ranks:** staying alive longer raises rank, from lieutenant to colonel, and unlocks weapons.
 
 ## 3. Controls
@@ -519,7 +520,7 @@ Settled; don't revisit without new information.
 ## 15. Open questions, assumptions and risks
 
 ### Verify when parts arrive
-- **IP2326:** does it have three battery pads (B+, middle, B−)? Without the middle pad it charges without balancing. The pad is optional: the BMS watches each cell either way.
+- **IP2326:** does it have three battery pads (B+, middle, B−)? Without the middle pad it charges without balancing. Plan to wire it (decided); the BMS watches each cell either way.
 - **BMS:** the ordered "Balance" version should balance during charge on its own; confirm from the board.
 - **BMS:** confirm the pad labels and connection order from the listing, and that it handles at least 5 A continuous (listed 20 A).
 - **Acrylic beam lens:** the focal length (about 24 mm) was computed from the listing drawing, assuming standard acrylic and a spherical surface. Measure it.
@@ -541,7 +542,7 @@ Working hypotheses, to revisit after playtests:
 - Shield blocks all shot types
 - No automatic return; button chord only
 - V1 sensors: 1 on the gun, 2 on the vest (front and back)
-- Health regenerates 1/s. Open: start only some seconds after the last hit?
+- Health regenerates 2/s, starting 5 s after the last hit
 
 ### Risks
 | Risk | Response |
