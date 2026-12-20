@@ -184,7 +184,7 @@ V1 hypothesis: 1 receiver on the gun, plus the 2 on the vest.
   - IP2326: charging (CC/CV to 8.4 V), balancing during charge only.
   - BMS: over-discharge, short circuit, overcurrent, and backup overcharge.
   - Neither balances during use; matched cells don't need it.
-- Firmware soft cutoff: shut down at about 6.4 V, before the BMS hard cutoff.
+- Firmware soft cutoff: shut down at about 7.0 V (3.5 V per cell), where the Mini560 still regulates (needs 7 V or more in) and before the BMS hard cutoff. Costs roughly 8–12% of capacity (estimate). Retune after the buck sweep test (section 15).
 - Power budget, worst case on the 5 V side. **Unverified:** these are example values, still to be checked against the datasheets and listings of the parts actually ordered.
 
   | Load | Current at 5 V |
@@ -299,7 +299,7 @@ Alignment: a 0.5 mm sideways LED offset moves the 100 mm beam about 25 cm at 50 
   - On: plays normally, prints one JSON line per event (hit, reload, shield and so on, with health, ammo, shield, team, light-bar values and the sound played), and accepts serial-simulated inputs (fire, reload, shield, mode, laser, team and return chords).
   - Off: ignores serial commands and prints nothing.
   - Cost: one check per event, not per loop.
-- Low-battery soft cutoff at about 6.4 V.
+- Low-battery soft cutoff at about 7.0 V (section 5).
 - **Toolchain:** PlatformIO with the Arduino framework (`firmware/platformio.ini`).
   - `esp32s3` builds for the boards. It uses the default `esp32-s3-devkitc-1` config, which runs on both N16R8 and N8R2.
   - `native` runs the game-logic unit tests on the computer.

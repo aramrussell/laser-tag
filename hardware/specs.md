@@ -149,7 +149,7 @@ Source: [listing](https://www.aliexpress.com/item/3256806350819106.html) Descrip
 (The listing title's "6-30V" covers both variants; the variant table above governs.)
 
 ### Plan mismatch: low-battery sag (proposal, owner to decide)
-The pack runs 6.0–8.4 V; plan §5 sets the firmware soft cutoff at 6.4 V. With a 7 V minimum input, the 5 V rail sags below about **7.0 V pack (3.5 V per cell)**.
+The pack runs 6.0–8.4 V; plan §5 originally set the firmware soft cutoff at 6.4 V; **option A chosen December 20, 2026: soft cutoff 7.0 V.** With a 7 V minimum input, the 5 V rail sags below about **7.0 V pack (3.5 V per cell)**.
 
 | Option | Effect | Cost |
 |---|---|---|
