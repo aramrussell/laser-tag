@@ -36,7 +36,7 @@ One Claude Code session per task, all in the sidebar section "laser-tag". Coordi
 |---|---|---|---|
 | Coordinator | Repo setup; planning hub | Ongoing | Repo, plan, CLAUDE.md, toolchain done Dec 20 |
 | Part specs | `hardware/specs.md`: specs, pinouts, sources, confidence per part | Done, archived Dec 20 | Listings' specs are images; ESP32 listing unreadable (region-blocked). Re-checked from listing images Dec 20: Mini560 needs ≥ 7 V in, so soft cutoff raised to 7.0 V; BMS is HW-391 with P+/P− pads. Test list in §15 |
-| Pin map | `hardware/pinmap.md` checked against the ESP32-S3 datasheet and `hardware/specs.md` | Done Dec 20 | All 23 free header GPIOs used (V1 included); ST7789 CS/RST tied off. 38/48 reserved until the LED check. 10 k pull-downs on every transistor drive. Datasheet PDF not re-read (no PDF tool): peripheral facts flagged for the schematic gate. Next: wiring diagrams |
+| Pin map | `hardware/pinmap.md` checked against the ESP32-S3 datasheet and `hardware/specs.md` | Done Dec 20 | All 23 free header GPIOs used (V1 included); ST7789 CS/RST tied off. 38/48 reserved until the LED check. 10 k pull-downs on every transistor drive. Datasheet re-check Dec 20 (ESP32-S3 v2.2, WROOM-1 v1.8): all facts confirmed with page refs, no pin changes; GPIO 39 has a reset pull-up (screen MOSI, harmless). Next: wiring diagrams |
 
 ---
 
@@ -548,7 +548,7 @@ Settled; don't revisit without new information.
 - **Power budget:** check against the ordered parts' datasheets and listings.
 
 ### Unverified: test on arrival (from `hardware/specs.md`)
-- Pin map: clone silkscreen matches; RGB LED on 38 or 48; re-check peripheral facts in the datasheet PDF (`hardware/pinmap.md`, On arrival).
+- Pin map: clone silkscreen matches; RGB LED on 38 or 48; scope the laser and emitter drives at power-up (`hardware/pinmap.md`, On arrival).
 - **ESP32 clone:** RGB LED pin (48 or 38), USB-UART chip, 3V3 regulator marking, diode between USB VBUS and the 5V pin (diode test, unpowered), header layout matches DevKitC-1.
 - **Mini560:** listing confirms ≥ 7 V input for 5 V out (plain Mini560, our option). Sweep 8.4 → 6.0 V at 0.5 A and 2 A; set the soft cutoff where OUT drops below ~4.75 V. **Owner decision pending:** raise the 6.4 V cutoff to about 7.0 V (costs roughly 8–12% capacity, estimate) or accept sag; see `hardware/specs.md`.
 - **BMS (HW-391):** pads 0V / 4.2V / 8.4V plus ⊕/⊖ output (listing-confirmed). Still to test: over/under-voltage trip points, ⊕ = 8.4V continuity.
