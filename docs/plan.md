@@ -4,7 +4,7 @@ The single source of truth for the project. Record decisions, measurements and t
 
 ## 0. Now
 
-**Status (December 20, 2026):** stage 0 done; parts ordered December 18 (arriving December 23 to January 4). Repo, plan, CLAUDE.md and toolchain set up.
+**Status (December 20, 2026):** stage 0 done; parts ordered December 18 (arriving December 23 to January 6). Repo, plan, CLAUDE.md and toolchain set up.
 
 ### Next: before the parts arrive (now to about January 3)
 **Claude (design):**
@@ -387,59 +387,73 @@ All attachments bolt to the same lens-mount interface used from the breadboard s
 
 ## 11. Parts
 
-### Ordered December 18, 2026
+Everything the project needs, in three groups. Prices are per listing line as ordered on December 18, 2026; links go to the public listings. Spent so far: $82.83 (AliExpress $61.32 + DigiKey $21.51), against the earlier estimate of about $83.
 
-**DigiKey:** submitted, $21.51 total (USPS Ground Advantage $4.99, estimated tariff $1.15). About a week.
+### AliExpress (13 orders, $61.32 total incl. tax and shipping; arriving about December 23 to January 6)
 
-| Part | DigiKey # | Qty | Price |
-|---|---|---|---|
-| Vishay TSOP38256 IR receiver, 56 kHz | [TSOP38256-ND](https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TSOP38256/4073520) | 10 | $7.34 |
-| Vishay TSAL6100 IR LED, 940 nm, ±10° | 751-1203-ND | 6 | $3.00 |
-| TI SN74HCT125N quad buffer, DIP-14 | 296-8386-5-ND | 2 | $1.84 |
-| Vishay BPW34 photodiode | [751-1015-ND](https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/BPW34/1681149) | 1 | $1.37 |
+| Part | Option ordered | Qty | Price | Link |
+|---|---|---|---|---|
+| ESP32-S3-DevKitC-1 board (MT Technology) | N16R8, "solderless" (headers likely unsoldered: solder them on) | 2 | $5.07 each ($10.78 order) | [listing](https://www.aliexpress.com/item/3256806551646045.html) |
+| MAX98357A I2S 3 W amp breakout | 5 pcs | 1 pack | $4.36 | [listing](https://www.aliexpress.com/item/3256807442706139.html) |
+| Mini560 5 V step-down buck | 5 pcs | 1 pack | $3.50 | [listing](https://www.aliexpress.com/item/3256806350819106.html) |
+| 2S 20 A BMS protection board | Balance, 5 pcs | 1 pack | $2.99 | [listing](https://www.aliexpress.com/item/3256808264543263.html) |
+| IP2326 2S USB-C charger, balance support | 2S | 2 | $1.87 each | [listing](https://www.aliexpress.com/item/3256806984628844.html) |
+| Inline blade fuse holder | Standard, 16 AWG, no fuse | 2 | $2.10 each | [listing](https://www.aliexpress.com/item/3256802180051285.html) |
+| Pin headers, 1×40, male and female | 10 pairs (20 pcs) | 1 pack | $1.87 | [listing](https://www.aliexpress.com/item/2255800687544049.html) |
+| Round-hole female header, 2.54 mm, 1×40 | 5 pcs | 1 pack | $3.29 | [listing](https://www.aliexpress.com/item/2255800936061543.html) |
+| Red laser module, 650 nm, 6 mm | 5 V, 10 pcs | 1 pack | $1.98 | [listing](https://www.aliexpress.com/item/3256805779589745.html) |
+| WS2812B strip | Black PCB, 1 m, 60/m, IP30, 5 V | 1 m | $4.19 | [listing](https://www.aliexpress.com/item/3256804103077154.html) |
+| 40 mm speaker, 4 Ω 3 W | 3W4R-4cm, 4 pcs | 1 pack | $3.89 | [listing](https://www.aliexpress.com/item/3256807448645779.html) |
+| Acrylic plano-convex lens (beam) | 23 mm, 5 pcs | 1 pack | $4.12 | [listing](https://www.aliexpress.com/item/3256803507484638.html) |
+| Glass lens (precision) | Biconvex D40 F100 | 2 | $1.13 each | [listing](https://www.aliexpress.com/item/3256804509504123.html) |
+| Glass lens (sniper, V2) | Plano-convex D50 F300 | 1 | $1.28 | same listing ($8.78 order with the D40s) |
 
-The SN74HCT125N replaced the planned SN74AHCT125N, which was out of stock. It has the same pinout and does the same job.
+Not ordered, optional: TP4056 for charging spare single cells; a second 2" screen for V1 ([listing](https://www.aliexpress.com/item/3256806137110175.html)).
 
-**AliExpress:** submitted, about $56 (confirm against the order). Arriving about December 23 to January 4.
+### DigiKey (order of December 18, 2026, shipped; $21.51 total incl. $4.99 USPS Ground Advantage and $1.15 estimated tariff)
 
-| Part | Option | Qty | Link |
-|---|---|---|---|
-| ESP32-S3 DevKitC-1 style board | N16R8 | 2 | MT Technology Co. Earlier planned listing (confirm it's the one ordered): https://www.aliexpress.us/item/3256806551646045.html |
-| MAX98357A I2S amp | 5-pack | 1 | https://www.aliexpress.us/item/3256807442706139.html |
-| Mini560 buck | 5 V, 5-pack | 1 | https://www.aliexpress.us/item/3256806350819106.html |
-| 2S 20 A protection board (BMS) | Balance, 5-pack | 1 | HHKFYD Module Store. Earlier planned listing: https://www.aliexpress.us/item/3256808264543263.html |
-| IP2326 2S USB-C charger | 2S, "with balanced support" | 2 | Shop1104934860 Store. Earlier planned listing: https://www.aliexpress.us/item/1005007170943596.html |
-| Inline blade fuse holder | Standard, 16 AWG, no fuse | 2 | https://www.aliexpress.us/item/3256802180051285.html |
-| Pin headers, male and female, 1×40 | 20 pcs | 1 | https://www.aliexpress.us/item/2255800687544049.html |
-| Round-hole female header, 2.54 mm, single row | 5 pcs | 1 | SuperMicro Store. Earlier planned listing: https://www.aliexpress.us/item/2255800936061543.html |
-| Red laser module, 650 nm, 6 mm | 5 V, 10-pack | 1 | https://www.aliexpress.us/item/3256805779589745.html |
-| Acrylic plano-convex lens | 23 mm, 5-pack | 1 | https://www.aliexpress.us/item/3256803507484638.html |
-| 40 mm cone speaker, 4 Ω 3 W | 3W4R-4cm, 2-pack | 1 | https://www.aliexpress.us/item/3256807448645779.html |
-| WS2812B strip | Black PCB, 1 m, 60/m, IP30, 5 V | 1 | BST Xnbada LED Strip Store. Earlier planned listing: https://www.aliexpress.us/item/2251832495700653.html |
-| Glass lens | Biconvex D40 F100 | 2 | https://www.aliexpress.us/item/3256804509504123.html |
-| Glass lens | Plano-convex D50 F300 | 1 | Same listing |
+| Part | DigiKey # | Qty | Unit price | Line | Link |
+|---|---|---|---|---|---|
+| Vishay TSOP38256 IR receiver, 56 kHz | TSOP38256-ND | 10 | $0.734 | $7.34 | [product](https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TSOP38256/4073520) |
+| Vishay TSAL6100 IR LED, 940 nm, ±10° | 751-1203-ND | 6 | $0.50 | $3.00 | [product](https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TSAL6100/1681338) |
+| TI SN74HCT125N quad buffer, DIP-14 | 296-8386-5-ND | 2 | $0.92 | $1.84 | [product](https://www.digikey.com/en/products/detail/texas-instruments/SN74HCT125N/376860) |
+| Vishay BPW34 photodiode | 751-1015-ND | 1 | $1.37 | $1.37 | [product](https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/BPW34/1681149) |
 
-Cost for two MVP guns: about $75 plus about $8 of lenses, including shipping (estimate from December 14–18; DigiKey $21.51 and AliExpress about $56 actually submitted).
-
-Not ordered, optional:
-- TP4056 for spare single cells.
-- A second 2" screen for V1: https://www.aliexpress.us/item/3256806137110175.html
+The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout and job.
 
 ### On hand
-- 20× Samsung 40T 21700 cells (bought January 2023; unprotected).
-- 21700 holder: print from [this design](https://www.printables.com/model/289705-high-current-1865021700-holders-with-integrated-sp) and integrate it into enclosures. Check its length against the actual cells.
-- Two USB-C cables; breadboards, jumpers, perfboard.
-- M3 heat-set inserts and M3 screws.
-- 4 microwave interlock microswitches (triggers; NO or NC unknown).
-- 10 momentary buttons (12×12 mm tactile).
-- 8 KCD1 rocker switches (6 A 125 VAC / 3 A 250 VAC; fine at 3 A DC).
-- 2 six-pin slide switches.
-- 3 A blade fuses (standard size).
-- One 2.0" 240×320 ST7789 TFT (for V1).
-- 3D printer, PLA and PETG, including matte black PLA for the lens mounts.
-- Resistors and capacitors (assume all needed values), including 39 Ω for the bench rig.
-- Transistors: PN2222, PN2907, 2N3055, 2N3904, 2N3906, 2N5457, 2N4401, 2N4403.
-- Multimeter, solder, hookup wire of various gauges. Wiring diagrams specify AWG where it matters.
+
+**Tools**
+| Item | Qty / notes |
+|---|---|
+| Prusa MK4 3D printer | 1; PLA and PETG, including matte black PLA for lens mounts |
+| Soldering iron | 1 |
+| Solder | qty? |
+| Multimeter | 1 |
+| Hookup wire | about 26 AWG (signals), 18–20 AWG (power), others; qty? |
+
+**Hardware**
+| Item | Qty / notes |
+|---|---|
+| M3 brass heat-set inserts | qty? |
+| M3 bolts, various lengths | qty and lengths? |
+| M3 nuts | qty? |
+| 21700 holders | print from [this design](https://www.printables.com/model/289705-high-current-1865021700-holders-with-integrated-sp); check length against the cells |
+| Breadboards, jumpers, perfboard | several |
+| USB-C cables | 2 |
+
+**Electronics**
+| Item | Qty / notes |
+|---|---|
+| Samsung 40T 21700 cells | 20; bought January 2023; unprotected |
+| Microwave interlock microswitches (triggers) | 4; NO or NC unknown |
+| Momentary tactile buttons, 12×12 mm | 10 |
+| KCD1 rocker switches (6 A 125 VAC / 3 A 250 VAC) | 8 |
+| Six-pin slide switches | 2 |
+| 3 A blade fuses, standard size | qty? |
+| ST7789 2.0" 240×320 TFT (V1) | 1 |
+| Transistors: PN2222, PN2907, 2N3055, 2N3904, 2N3906, 2N5457, 2N4401, 2N4403 | assorted |
+| Resistors and capacitors | assume all needed values, incl. 39 Ω (bench rig), 22 Ω ½ W, 1000 µF and 470 µF 10 V |
 
 ### Per-gun bill of materials (MVP)
 | Part | Per gun |
