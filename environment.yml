@@ -1,0 +1,10 @@
+name: laser-tag
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - platformio==6.2.0
+      - pyserial==3.5
+      - pytest==9.2.0
