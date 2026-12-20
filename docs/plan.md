@@ -77,17 +77,19 @@ Starting values, to be tuned after playtests. They all live in one firmware sett
 
 ### Weapons (Mode button cycles; the speaker announces each one)
 
-| Weapon | Emitter | Fire | Damage | Ammo per shot | From |
-|---|---|---|---|---|---|
-| Assault Rifle | Beam | Full auto, 5 shots/s | 10 | 2 | MVP |
-| Shotgun | Beam | 1 shot/s | 20 | 4 | MVP |
-| Marksman Rifle | Precision (40 mm, 100 mm lens) | 1 shot per 2 s | 35 | 7 | MVP (late) |
-| Machine Gun | V2 no-lens IR array | Full auto, 10 shots/s | 5 | 1 | V2 |
-| Sniper Rifle | V2 300 mm lens | 1 shot per 5 s | 50 | 10 | V2 |
+One weapon per emitter, so each plays differently because of its optics: easy-to-hit beams do less damage per hit. Ammo per shot = damage ÷ 5, so every full magazine holds about 500 damage. Close-range weapons kill fastest; long-range weapons pay for reach with fire rate.
 
-- Ammo per shot (proposal): damage ÷ 5, so every full magazine holds about 500 damage whatever the weapon. Weapons then differ by fire rate, range and accuracy. The weapon table holds it per weapon.
-- Weapons list and values are preliminary.
-- Shots carry a weapon code, not a damage value, so receivers know the weapon (scoreboard, sounds, healing and other special effects). The weapon code (3 bits) allows 8 weapons; 5 are used. Widening it is a firmware-session decision.
+| Weapon | Emitter / optics | Spot, sun range (model) | Damage | Shots/s | Ammo/shot | Shots/mag | Hits to take out | DPS | From |
+|---|---|---|---|---|---|---|---|---|---|
+| Assault Rifle | Beam, 23 mm / ~24 mm lens | 1.5 m at 10 m; ~18 m | 10 | 5 (full auto) | 2 | 50 | 10 (2 s) | 50 | MVP, from the start |
+| Marksman Rifle | Precision, 40 mm / 100 mm lens | 0.8 m at 20 m; ~57 m | 35 | 0.5 | 7 | 14 | 3 | 17.5 | MVP, last step |
+| Blaster (shotgun role) | No-lens IR LED array | Very wide; ~7 m | 25 | 2 | 5 | 20 | 4 (1.5 s) | 50 | V2 |
+| Sniper Rifle | Precision, 50 mm / 300 mm lens | 0.3 m at 20 m; ~84 m | 50 | 0.2 | 10 | 10 | 2 | 10 | V2 |
+
+- Values are hypotheses: retune after the range test (section 12) and the first playtest. A full shield doubles the hits needed.
+- Mode switches between the emitters fitted; V2 attachments add or replace one.
+- Later variants (late MVP or beyond): burst rifle, SMG, machine gun (beam, about 5 damage at 10 shots/s, smaller magazine).
+- Shots carry a weapon code, not a damage value, so receivers know the weapon (scoreboard, sounds, healing and other special effects). The weapon code (3 bits) allows 8 weapons; 4 are used. Widening it is a firmware-session decision.
 
 ### Future ideas (not scheduled)
 - **Scoreboard:** damage and kills per player, plus team kills.
@@ -353,7 +355,7 @@ Exit test: 20 m hits outdoors in shade, with no false hits over 200 shots.
 Iterative: get the basic functions working first, then add lenses, more emitters and the remaining features. Everything below must be done before switching to the V1 PCB.
 
 - [ ] Move to perfboard with sockets: modules and reusable parts plug in, wires use connectors
-- [ ] Add the speaker, sound effects and weapon modes (Assault Rifle and Shotgun on the beam emitter)
+- [ ] Add the speaker, sound effects and the Assault Rifle on the beam emitter
 - [ ] Add the aim laser and calibrate it (section 12)
 - [ ] CAD and print a simple toy-gun enclosure: moving trigger on the microswitch, holes for all buttons, power switch and USB-C, light-bar windows, battery bay, lens-mount interface, and a cover held with M3 screws into brass heat-set inserts. A fit-test print comes first
 - [ ] Power: BMS, charger, fuse, buck; full-load, charging and low-battery cutoff tests
@@ -377,7 +379,7 @@ Exit test: a full match on both guns, including precision hits at 50 m. Then bui
 | Class | Emitter | Main new work |
 |---|---|---|
 | Sniper | 50 mm, 300 mm lens, about 30 cm barrel | Removable attachment, adjustable aim-laser mount (ideally a scope), weapon table entry |
-| Machine gun / short-range blast | IR LED array, no lens | Removable attachment, driver current |
+| Blaster | IR LED array, no lens | Removable attachment, driver current |
 | Anti-aircraft | Wide LED panel | High-current driver, heat and battery drain |
 | Grenadier | LEDs around a soft shell | Small padded battery, impact survival, wireless trigger |
 
@@ -513,7 +515,7 @@ Settled; don't revisit without new information.
 - N16R8 vs N8R2: either works. Avoid GPIO 35–37 so both run the firmware.
 - Laser: cheap modules often exceed their 1 mW label. Dim with a fixed series resistor and calibrate with the photodiode. Never aim at faces.
 - Red dot sight: deferred.
-- Precision emitter and Marksman Rifle: in the MVP, added last; ready before the V1 PCB. The MVP starts with Assault Rifle and Shotgun on the beam emitter.
+- Precision emitter and Marksman Rifle: in the MVP, added last; ready before the V1 PCB. The MVP starts with the Assault Rifle on the beam emitter.
 - Muzzle ring: 5 LEDs, 28 per gun.
 - Firmware toolchain: PlatformIO with the Arduino framework.
 

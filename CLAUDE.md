@@ -16,7 +16,7 @@ Everything in the plan is a starting point, not a contract. Adapt it as we learn
 - IR shots: 56 kHz via RMT. Frame: team 2 bits, player 3, weapon 3, checksum 4. Own-team hits ignored.
 - Power: 2S 21700 → BMS → 3 A fuse → KCD1 → Mini560 5 V. Receivers on 3.3 V. IP2326 charger per gun.
 - **Unplug the battery whenever a dev board is on USB.** Never aim the laser at faces; dim it with a resistor, never in firmware.
-- MVP is iterative: basics first (beam emitter, Assault Rifle, Shotgun); the precision emitter and Marksman Rifle come last, before the V1 PCB.
+- MVP is iterative: basics first (beam emitter, Assault Rifle); the precision emitter and Marksman Rifle come last, before the V1 PCB.
 - **Privacy:** treat the repo as public. No personal names, locations, emails, account links or local paths in files or commits.
 
 ## Sessions
