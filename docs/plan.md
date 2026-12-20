@@ -35,7 +35,7 @@ One Claude Code session per task, all in the sidebar section "laser-tag". Coordi
 | Session | Purpose | Status | Outcome / handoff |
 |---|---|---|---|
 | Coordinator | Repo setup; planning hub | Ongoing | Repo, plan, CLAUDE.md, toolchain done Dec 20 |
-| Part specs | `hardware/specs.md`: specs, pinouts, sources, confidence per part | Done Dec 20 | Listings' specs are images; ESP32 listing unreadable (region-blocked). Flags: Mini560 min input may be 7 V; BMS may have no P+ pad. Test list in §15 |
+| Part specs | `hardware/specs.md`: specs, pinouts, sources, confidence per part | Done Dec 20 | Listings' specs are images; ESP32 listing unreadable (region-blocked). Re-checked from listing images Dec 20: Mini560 needs ≥ 7 V in (cutoff decision for owner); BMS is HW-391 with P+/P− pads. Test list in §15 |
 | Pin map | `hardware/pinmap.md` checked against the ESP32-S3 datasheet and `hardware/specs.md` | Next | — |
 
 ---
@@ -549,13 +549,13 @@ Settled; don't revisit without new information.
 
 ### Unverified: test on arrival (from `hardware/specs.md`)
 - **ESP32 clone:** RGB LED pin (48 or 38), USB-UART chip, 3V3 regulator marking, diode between USB VBUS and the 5V pin (diode test, unpowered), header layout matches DevKitC-1.
-- **Mini560:** sweep input 8.4 → 6.0 V at 2 A load; find dropout. Plan's 6.4 V cutoff assumes it regulates down to 6 V; some listings say 7 V minimum.
-- **BMS:** pad labels (P+ present or not), cut-off voltages on a bench supply, balancing.
-- **IP2326:** pads incl. BM, real charge current (USB meter), balancing (offset pair test).
+- **Mini560:** listing confirms ≥ 7 V input for 5 V out (plain Mini560, our option). Sweep 8.4 → 6.0 V at 0.5 A and 2 A; set the soft cutoff where OUT drops below ~4.75 V. **Owner decision pending:** raise the 6.4 V cutoff to about 7.0 V (costs roughly 8–12% capacity, estimate) or accept sag; see `hardware/specs.md`.
+- **BMS (HW-391):** pads 0V / 4.2V / 8.4V plus ⊕/⊖ output (listing-confirmed). Still to test: over/under-voltage trip points, ⊕ = 8.4V continuity.
+- **IP2326:** B−/BM/B+ pads listing-confirmed. Still to test: charge current (USB meter), balancing (offset pair test).
 - **MAX98357A clone:** silkscreen pinout, SD resistor (mono default).
 - **Laser module:** current at 5 V (plan assumes < 20 mA; typical 20–30), built-in resistor.
 - **WS2812B:** current per color and idle current per LED.
-- **Speaker:** pack count (title says 2, option 4).
+- **Speaker:** pack count (listing price is per 2 pcs).
 - **On-hand transistors:** pinout by meter (maker varies).
 
 ### Assumptions (weakest first)

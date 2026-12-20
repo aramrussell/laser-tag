@@ -4,12 +4,13 @@ Specs that matter to our design, one section per part in [plan §11](../docs/pla
 
 **Confidence tags**
 - `datasheet`: manufacturer datasheet (linked; PDFs are not committed).
-- `listing`: AliExpress listing title or option text only.
+- `listing`: AliExpress listing title or option text.
+- `listing image`: read from the listing's Description section or product/option photos (December 20 re-check).
 - `cross-checked`: two independent sources agree.
 - `UNVERIFIED`: not confirmed; the test to run on arrival is given.
 
 **Limits of this pass (read first)**
-- The AliExpress listings put their specs in images; the page text only gives titles, options and reviews. Module specs below are therefore mostly `listing` (title) or `UNVERIFIED`, with typical values for that module family noted as such.
+- Module specs were re-checked on December 20 by reading each listing's Description section and photos. Where a listing gave no figure, the value stays `UNVERIFIED` with a test.
 - The ESP32 listing now shows "unavailable in your location", so its images, description and Q&A could not be read. Clone details are `UNVERIFIED`.
 - `datasheet` values were recorded from the linked documents without a page-by-page re-read this session. Re-check each against the PDF at the schematic review gate (plan §9).
 
@@ -73,18 +74,18 @@ Source docs: [DevKitC-1 user guide](https://docs.espressif.com/projects/esp-dev-
 
 ## MAX98357A I2S amp breakout
 
-Source: [MAX98357A datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf) · [Adafruit breakout guide](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp) · [listing](https://www.aliexpress.com/item/3256807442706139.html) ("MAX98357 I2S 3W Class D")
+Source: [MAX98357A datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf) · [Adafruit breakout guide](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp) · [listing](https://www.aliexpress.com/item/3256807442706139.html) Description text
 
 | Item | Value | Tag |
 |---|---|---|
-| Pins | LRC, BCLK, DIN, GAIN, SD, GND, VIN, plus speaker +/− | Adafruit layout `datasheet`; clone match `UNVERIFIED — check silkscreen` |
-| Supply | 2.5–5.5 V (run from 5 V rail) | `datasheet` |
+| Pins | LRC, BCLK, DIN, GAIN, SD, GND, VCC (listing names them; same as Adafruit) | `listing image` + `datasheet` = `cross-checked` |
+| Supply | 2.5–5.5 V (run from 5 V rail) | `cross-checked` (listing + datasheet) |
 | Logic inputs | 3.3 V-compatible (VIH 1.3 V) | `datasheet` |
-| Output | 3.2 W into 4 Ω at 5 V, 10% THD; ~2.5 W at 1% THD | `datasheet` |
+| Output | 3.2 W into 4 Ω, 1.8 W into 8 Ω, both at 10% THD; ~2.5 W at 1% THD | `cross-checked` (listing + datasheet) |
+| Sample rate | 8–96 kHz; no MCLK needed | `cross-checked` |
 | Supply current at full power | ≈ 0.75 A average, higher instantaneous peaks | derived (3.2 W / ~85% eff / 5 V) |
-| GAIN pin | GND 12 dB · VIN 6 dB · open 9 dB (default) · 100 k to GND 15 dB · 100 k to VIN 3 dB | `datasheet` |
-| SD pin | < 0.16 V shutdown · 0.16–0.77 V (L+R)/2 · 0.77–1.4 V right · > 1.4 V left. Adafruit board: 1 MΩ to VIN gives (L+R)/2 mono by default | `datasheet`; clone resistor `UNVERIFIED` |
-| No MCLK needed | | `datasheet` |
+| GAIN pin | 3/6/9/12/15 dB selectable (listing). Datasheet: GND 12 dB · VIN 6 dB · open 9 dB (default) · 100 k to GND 15 dB · 100 k to VIN 3 dB | `cross-checked` |
+| SD pin | Pull low = shutdown (listing). Datasheet: < 0.16 V off · 0.16–0.77 V (L+R)/2 · 0.77–1.4 V right · > 1.4 V left | `cross-checked`; clone's SD resistor value `UNVERIFIED — measure SD voltage with VIN = 5 V` |
 
 Plan budget "speaker 0.8 A peak": OK at full volume; firmware volume cap is the fallback.
 
@@ -92,77 +93,105 @@ Plan budget "speaker 0.8 A peak": OK at full volume; firmware volume cap is the 
 
 ## IP2326 2S USB-C charger module
 
-Source: [listing](https://www.aliexpress.com/item/3256806984628844.html), title "2S 3S Type-C USB BMS 15W 8.4V 12.6V 1.5A … Boost Module With Balanced Support". Injoinic datasheet is Chinese-only and not linked from the listing; not read.
+Source: [listing](https://www.aliexpress.com/item/3256806984628844.html), title "2S 3S Type-C USB BMS 15W 8.4V 12.6V 1.5A … Boost Module With Balanced Support", plus board photos (Description and option images). The listing has no spec table. Injoinic datasheet not read.
 
 | Item | Value | Tag |
 |---|---|---|
-| Topology | Boost (5 V USB → 8.4 V) | `listing` |
-| Charge current | 1.5 A max, 15 W | `listing` |
-| Termination | 8.4 V (2S variant) | `listing` |
-| Input | 5 V USB-C; needs ~3 A from the source at full current (15 W / 5 V) | derived; `UNVERIFIED — measure with a USB meter` |
-| Pads | Expected B+, BM (middle), B−; plus LED | `UNVERIFIED — inspect board` |
-| Balancing | "Balanced support" claimed; mechanism and current unknown | `UNVERIFIED — charge a pair offset by ~0.1 V, watch the gap close` |
+| Chip | IP2326 (marking visible in photos) | `listing image` |
+| Topology | Boost (5 V USB-C → 8.4 V); 2.2 µH inductor ("2R2") | `listing` + `listing image` |
+| Charge current / power | 1.5 A, 15 W | `listing` (title only) |
+| Termination | 8.4 V (2S). Same board does 3S (12.6 V) when a resistor is removed and the pad shorted ("拆电阻,短接设置3串" silk); ships as 2S per the option photo | `listing image` |
+| Input | 5 V USB-C, plus VIN/GND pads. Needs ~3 A from the source at full current (15 W / 5 V) | `listing image`; current `UNVERIFIED — USB meter` |
+| Battery pads | Front edge: B+ … B− (with VSET, NTC between); back silk: **B−, BM, B+**. So a middle balance pad exists | `listing image` |
+| Other pads | D (LED), NTC, G; back: LED, NTC, GND; RVV/ROV/ISET/VSET resistor sites | `listing image` |
+| Balancing | "Balanced support" claimed; BM pad present; balance current not stated | `UNVERIFIED — charge a pair offset by ~0.1 V, watch the gap close` |
+| NTC | Pad present; leave unconnected or fit 10 k per default (check board) | `UNVERIFIED` |
 
 Charge time for a 4 Ah 40T pair at 1.5 A: about 3 h.
 
 ---
 
-## 2S 20 A BMS, Balance version
+## 2S 20 A BMS, Balance version (HW-391)
 
-Source: [listing](https://www.aliexpress.com/item/3256808264543263.html), title "2S 20A 7.4V 8.4V 18650 … Protection Board/BMS Board Standard/balance". Specs are in images (not read).
+Source: [listing](https://www.aliexpress.com/item/3256808264543263.html) Description text and photos.
 
 | Item | Value | Tag |
 |---|---|---|
-| Rated current | 20 A | `listing` |
-| Pads | Typical for this board family: B−, BM, B+, P− (and often no separate P+: B+ is the pack +, switching is low-side) | `UNVERIFIED — inspect board` |
-| Overcharge cut | Typical 4.25–4.30 V/cell | `UNVERIFIED` |
-| Over-discharge cut | Typical 2.5–3.0 V/cell | `UNVERIFIED — bench test with a bench supply` |
-| Balancing | "Balance" variant: bleed resistors near 4.2 V, tens of mA | `UNVERIFIED` |
+| Board | "Balance" = **HW-391**, silk "20A 均衡充" (balanced charge), 48 × 20 × 3.4 mm. ("Standard" = HW-392, 45 × 15 mm) | `listing image` |
+| Pads | **0V** (B−), **4.2V** (cell midpoint), **8.4V** (B+), and a separate **⊕ / ⊖** pair silked "充电/放电" (charge/discharge) = P+ / P− | `listing image` |
+| Connection | "Connect 0V, 4.2V, 8.4V according to the diagram strictly"; first connection must be followed by a charge before output works | `listing image` |
+| Discharge current | 20 A continuous (derate if poorly cooled) | `listing image` |
+| Charge current | 10 A max | `listing image` |
+| Charge voltage | 8.4–9.0 V | `listing image` |
+| Balancing | Two "430" (43 Ω) bleed resistors; they heat while balancing during charge. ≈ 4.2 V / 43 Ω ≈ 0.1 A bleed | `listing image`; current derived |
+| Overcharge / over-discharge cut | Not stated | `UNVERIFIED — bench supply on each cell, find trip points` |
+| MOSFETs | 4 × P2003BDG-marked (NIKO-SEM) | `listing image` |
 
-**Plan mismatch (proposal):** plan §5 wiring shows `BMS P+`. If the board has no P+ pad, P+ = B+. Wiring then becomes: charger B+ and fuse both from B+; charger B− and buck IN− from P−. Same protection. Pin-map/wiring session should confirm from the board before drawing it.
+**Plan wiring check:** the board has ⊕/⊖ output pads, so plan §5's BMS P+ / P− wiring holds. ⊕ is probably the same node as 8.4V (low-side switching); confirm with a continuity check.
 
 ---
 
 ## Mini560 5 V buck
 
-Source: [listing](https://www.aliexpress.com/item/3256806350819106.html), title "Mini560 5A DC-DC Mini560 PRO Step-Down … 6-30V To 3.3V 5V 9V 12V".
+Source: [listing](https://www.aliexpress.com/item/3256806350819106.html) Description image (read by the owner, December 20) and option photos.
 
-| Item | Value | Tag |
+**We ordered "Mini560-5V 5pcs"**: the plain Mini560, not the PRO. The listing offers "Mini560PRO-5V" as a separate option, and the option photo shows the "4R7" inductor (plain Mini560). `listing image`
+
+| Item | Mini560 (ours) | Mini560 PRO (not ours) | Tag |
+|---|---|---|---|
+| Input | 5.5–20 V, **≥ 2 V dropout → 5 V out needs ≥ 7 V in** | 7–32 V | `listing image` |
+| Output current | < 5 A (4 A long-term with heat-sinking) | same | `listing image` |
+| Switching / efficiency | 500 kHz synchronous; 99% max (claim) | 95% max | `listing image` |
+| Efficiency, 5 V out, 12 V in | 91.76% at 1 A · 90.89% at 2 A · 88.50% at 3 A | — | `listing image` |
+| Size | 29 × 18 × 5.4 mm | 33 × 18 × 5.4 mm | `listing image` |
+| Pins | IN+ and IN− at one end, OUT+ and OUT− at the other. EN pad: high/open = on, low = off (open by default). Power LED unused unless its pad is shorted | same | `listing image` |
+
+(The listing title's "6-30V" covers both variants; the variant table above governs.)
+
+### Plan mismatch: low-battery sag (proposal, owner to decide)
+The pack runs 6.0–8.4 V; plan §5 sets the firmware soft cutoff at 6.4 V. With a 7 V minimum input, the 5 V rail sags below about **7.0 V pack (3.5 V per cell)**.
+
+| Option | Effect | Cost |
 |---|---|---|
-| Input | 6–30 V per this title. Other Mini560 listings state 7–20 V for the 5 V version | `listing`, sources disagree |
-| Output current | "5A" in title (peak); 3 A continuous is the common rating | `listing` |
-| Pinout | IN+, GND, OUT+, GND (castellated pads, some add EN) | `UNVERIFIED — inspect` |
+| **A. Raise the soft cutoff to ~7.0 V (recommended start)** | Rail stays regulated for the whole run | Loses the 3.5 → 3.2 V/cell tail: roughly 8–12% of capacity at our 0.5–2 A pack current. Estimate from typical 21700 discharge curves; `UNVERIFIED` for 40T |
+| B. Keep 6.4 V, accept sag | Rail drops toward ~4.4 V at 6.4 V pack (if dropout really is 2 V). ESP32 LDO and WS2812B mostly cope; MAX98357A runs to 2.5 V; IR emitter current falls (range drops) | Inconsistent shots and brightness late in a game |
+| C. Swap to a buck-boost or lower-dropout buck | Regulated to 6 V | New part; V1 PCB decision |
 
-**Plan mismatch (flag):** the pack runs 6.0–8.4 V and the firmware cutoff is 6.4 V. If the real minimum input is 7 V, the 5 V rail sags below about 7 V pack voltage (the bottom ~third of capacity). **Test on arrival:** bench supply into IN, 2 A load on OUT, sweep 8.4 → 6.0 V, log output. If it drops out above 6.4 V, raise the soft cutoff or accept 4.x V on the rail (ESP32 LDO and WS2812B tolerate ~4.5 V).
+Real dropout at our loads is probably below the 2 V "minimum" figure, so test before choosing. **Test on arrival:** bench supply into IN, sweep 8.4 → 6.0 V at 0.5 A and 2 A loads, log OUT. Set the cutoff at the pack voltage where OUT drops below ~4.75 V.
 
 ---
 
 ## WS2812B strip (1 m, 60/m, black PCB, IP30, 5 V)
 
-Source: [WS2812B datasheet (classic)](https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf) · [listing](https://www.aliexpress.com/item/3256804103077154.html)
+Source: [WS2812B datasheet (classic)](https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf) · [listing](https://www.aliexpress.com/item/3256804103077154.html) Description ("WS2812 LED Strip" section)
 
 | Item | Value | Tag |
 |---|---|---|
-| Supply | 3.5–5.3 V | `datasheet` |
-| Data VIH | 0.7 × VDD = 3.5 V at 5 V (classic); newer V5 batches ~2.7 V | `datasheet` (plan §5 already handles with SN74HCT125N) |
-| Current per color | ~12 mA (V5) to ~18 mA (classic) at full; plan budgets 20 mA | `datasheet`; `UNVERIFIED — measure one LED per color` |
+| Supply | DC 5 V (listing); 3.5–5.3 V (datasheet) | `cross-checked` |
+| Power | 18 W/m at 60 LEDs/m → 0.3 W per LED at full white → **60 mA per LED, 20 mA per color** | `listing image`; per-color derived. Matches plan's 20 mA budget |
+| Chip | "Improved WS2812 IC" inside each 5050 LED (WS2812B), 1 IC per LED, every LED cuttable | `listing image` |
+| Pitch / width | 16.6 mm, 10 mm FPC; pads +5V, Din/Do, GND | `listing image` |
+| Data VIH | 0.7 × VDD = 3.5 V at 5 V (classic); newer V5 batches ~2.7 V. Batch unknown | `datasheet` (plan §5 already buffers with SN74HCT125N) |
 | Idle current | ~0.5–1 mA per LED when dark (28 LEDs ≈ 15–30 mA always on) | common reports; `UNVERIFIED — measure` |
 
-Idle draw matters for standby time; switch the strip off with the gun.
+The listing's LED forward-voltage table (R 2.0–2.2 V, G/B 3.0–3.2 V) belongs to its WS2811 section, not ours.
 
 ---
 
 ## Red laser module (650 nm, 6 mm, 5 V)
 
-Source: [listing](https://www.aliexpress.com/item/3256805779589745.html) (option "5V").
+Source: [listing](https://www.aliexpress.com/item/3256805779589745.html) Description text ("10pcs 5mW 650nm Red Laser Diode Module 5V").
 
 | Item | Value | Tag |
 |---|---|---|
-| Supply | 5 V | `listing` |
-| Built-in resistor | These modules normally have a series resistor on the rear PCB | `UNVERIFIED — look at the back` |
-| Current | Typically 20–30 mA at 5 V (plan assumes < 20 mA) | `UNVERIFIED — measure at 5 V with ammeter` |
+| Supply | 5 V option ordered (3 V option also sold) | `listing` |
+| Power / wavelength | 5 mW, 650 nm (Class 3R if true; never at faces) | `listing image` |
+| Body | 6 mm copper tube, focus-adjustable sleeve (glued) | `listing image` |
+| Leads | Red = +, black (blue in photos) = − | `listing image` |
+| Built-in resistor | Not stated | `UNVERIFIED — look at the back` |
+| Current | Not stated. Typically 20–30 mA at 5 V (plan assumes < 20 mA) | `UNVERIFIED — measure at 5 V` |
 
-2N3904 with 1 kΩ base (≈2.5 mA base) saturates fine at 30 mA. Dim with the series resistor as planned.
+2N3904 with 1 kΩ base (≈ 2.5 mA base) saturates fine at 30 mA. Dim with the series resistor as planned.
 
 ---
 
@@ -228,15 +257,16 @@ Source: [Vishay BPW34](https://www.vishay.com/docs/81521/bpw34.pdf)
 
 ---
 
-## Speaker (40 mm, 4 Ω, 3 W, "3W4R-4cm", 4-pack)
+## Speaker (40 mm, 4 Ω, 3 W, "3W4R-4cm")
 
-Source: [listing](https://www.aliexpress.com/item/3256807448645779.html), title "2pcs Mini Speaker 3W 4R Diameter 5CM/4CM".
+Source: [listing](https://www.aliexpress.com/item/3256807448645779.html) Description "Specifications" block and photos.
 
 | Item | Value | Tag |
 |---|---|---|
-| Impedance / power | 4 Ω / 3 W | `listing` |
-| Diameter | 40 mm | `listing` |
-| Qty | Title says 2 pcs per pack, option ordered as 4 pcs | `UNVERIFIED — count on arrival` |
+| Impedance / power | 4 Ω / 3 W (cone marked "4Ω 3W") | `listing image` |
+| Diameter | 40 mm option ("4CM"); 50 mm also sold | `listing` |
+| Sensitivity | "100 dB/W" (implausible for 40 mm; ignore) | `listing image`, low trust |
+| Pack size | Price line reads "2 pcs, $1.00/pc": one unit = 2 speakers. The plan's "4 pcs" may mean 2 units or a 4-pc option | `UNVERIFIED — count on arrival` |
 
 3 W rating ≈ amp's 3.2 W max: cap firmware volume slightly below full to protect the cone.
 
@@ -244,12 +274,14 @@ Source: [listing](https://www.aliexpress.com/item/3256807448645779.html), title 
 
 ## Inline blade fuse holder
 
-Source: [listing](https://www.aliexpress.com/item/3256802180051285.html), "Waterproof 32V … Fuse Holder 18/16/14/12/10 AWG … Standard".
+Source: [listing](https://www.aliexpress.com/item/3256802180051285.html) title and Description images.
 
 | Item | Value | Tag |
 |---|---|---|
-| Rating | 32 V; standard (ATC/ATO) blade; 16 AWG leads | `listing` |
-| Fuse | 3 A blade, on hand | plan §11 |
+| Rating | 32 V; waterproof cap | `listing` |
+| Fuse size | "Standard" = ATC/ATO, 19 × 19 mm body, 5 mm blades | `listing image` |
+| Wire | 16 AWG leads (option ordered) | `listing` |
+| Fuse | 3 A standard blade, on hand | plan §11 |
 
 ---
 
@@ -293,4 +325,4 @@ Plan circuit check: 220 Ω from 3.3 V gives ≈ 11 mA base → forced β ≈ 13 
 | Laser | not listed | 20–30 mA | Add; negligible |
 | **Total** | 2.5 A | ≈ 2.1–2.4 A | Within Mini560 3 A continuous |
 
-Open risk: Mini560 minimum input voltage (see above), not the current budget.
+Open risk: the Mini560 needs ≥ 7 V in (now listing-confirmed), not the current budget. See the Mini560 section for options.
