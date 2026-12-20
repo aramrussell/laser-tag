@@ -35,8 +35,8 @@ One Claude Code session per task, all in the sidebar section "laser-tag". Coordi
 | Session | Purpose | Status | Outcome / handoff |
 |---|---|---|---|
 | Coordinator | Repo setup; planning hub | Ongoing | Repo, plan, CLAUDE.md, toolchain done Dec 20 |
-| Part specs | `hardware/specs.md`: specs, pinouts, sources, confidence per part | Done Dec 20 | Listings' specs are images; ESP32 listing unreadable (region-blocked). Re-checked from listing images Dec 20: Mini560 needs ≥ 7 V in, so soft cutoff raised to 7.0 V; BMS is HW-391 with P+/P− pads. Test list in §15 |
-| Pin map | `hardware/pinmap.md` checked against the ESP32-S3 datasheet and `hardware/specs.md` | Next | — |
+| Part specs | `hardware/specs.md`: specs, pinouts, sources, confidence per part | Done, archived Dec 20 | Listings' specs are images; ESP32 listing unreadable (region-blocked). Re-checked from listing images Dec 20: Mini560 needs ≥ 7 V in, so soft cutoff raised to 7.0 V; BMS is HW-391 with P+/P− pads. Test list in §15 |
+| Pin map | `hardware/pinmap.md` checked against the ESP32-S3 datasheet and `hardware/specs.md` | In progress | — |
 
 ---
 
