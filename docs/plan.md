@@ -65,28 +65,29 @@ Starting values, to be tuned after playtests. They all live in one firmware sett
 
 | Rule | Starting value | From |
 |---|---|---|
-| Health | 100; red bar flashes at 20 or below. Slow regeneration: to explore | MVP |
+| Health | 100; red bar flashes at 20 or below. Regenerates 1/s (hypothesis) | MVP |
 | Magazine | 100; green bar flashes at 20 or below | MVP |
-| Reload | 3 s, by button at any time. Auto-reload when empty: open question | MVP |
-| Shield | 100; blue bar flashes at 20 or below. Active while the button is held. Drains 5/s while active, continuously (not in whole-second steps). Hits drain the shield instead of health | MVP |
+| Reload | 3 s, by button at any time. No auto-reload when empty (hypothesis) | MVP |
+| Shield | 100; blue bar flashes at 20 or below. Active while the button is held. Drains 5/s while active, continuously (not in whole-second steps). Hits from every weapon drain the shield instead of health (hypothesis) | MVP |
 | Shield recharge | 5/s, starting 3 s after release | MVP |
 | Shooting while shielded | Not allowed | MVP |
 | Out of play | Health reaches 0. Every indicator on the gun flashes; no shooting or taking hits | MVP |
-| Return to game | Chord (see Controls) after 10 s out; refills health, ammo and shield. Later experiment: automatic return after 1 minute | MVP |
+| Return to game | Chord (see Controls) after 10 s out; refills health, ammo and shield. No automatic return (hypothesis) | MVP |
 | Power-on | Starts in the out state: pick a team, then join | MVP |
 
 ### Weapons (Mode button cycles; the speaker announces each one)
 
 | Weapon | Emitter | Fire | Damage | Ammo per shot | From |
 |---|---|---|---|---|---|
-| Assault Rifle | Beam | Full auto, 5 shots/s | 10 | TBD | MVP |
-| Shotgun | Beam | 1 shot/s | 20 | TBD | MVP |
-| Marksman Rifle | Precision (40 mm, 100 mm lens) | 1 shot per 2 s | 35 | TBD | MVP (late) |
-| Machine Gun | V2 no-lens IR array | Full auto, 10 shots/s | 5 | TBD | V2 |
-| Sniper Rifle | V2 300 mm lens | 1 shot per 5 s | 50 | TBD | V2 |
+| Assault Rifle | Beam | Full auto, 5 shots/s | 10 | 2 | MVP |
+| Shotgun | Beam | 1 shot/s | 20 | 4 | MVP |
+| Marksman Rifle | Precision (40 mm, 100 mm lens) | 1 shot per 2 s | 35 | 7 | MVP (late) |
+| Machine Gun | V2 no-lens IR array | Full auto, 10 shots/s | 5 | 1 | V2 |
+| Sniper Rifle | V2 300 mm lens | 1 shot per 5 s | 50 | 10 | V2 |
 
-- Ammo per shot is to be decided together. The weapon table holds it per weapon.
-- The weapon code (3 bits) allows 8 weapons; 5 are used.
+- Ammo per shot (proposal): damage ÷ 5, so every full magazine holds about 500 damage whatever the weapon. Weapons then differ by fire rate, range and accuracy. The weapon table holds it per weapon.
+- Weapons list and values are preliminary.
+- Shots carry a weapon code, not a damage value, so receivers know the weapon (scoreboard, sounds, healing and other special effects). The weapon code (3 bits) allows 8 weapons; 5 are used. Widening it is a firmware-session decision.
 
 ### Future ideas (not scheduled)
 - **Scoreboard:** damage and kills per player, plus team kills.
@@ -137,10 +138,10 @@ GUN
           ESP32 board 3.3 V ─► IR receivers
 
 VEST (V1)
-  3 receivers front + 3 receivers back ── breakaway cable (power + signals) ──► gun
+  1 receiver front + 1 receiver back ── breakaway cable (power + signals) ──► gun
 ```
 
-Whether the gun keeps its own receivers in V1 is an open question (section 15).
+V1 hypothesis: 1 receiver on the gun, plus the 2 on the vest.
 
 ## 5. Electronics
 
@@ -356,7 +357,6 @@ Iterative: get the basic functions working first, then add lenses, more emitters
 - [ ] CAD and print a simple toy-gun enclosure: moving trigger on the microswitch, holes for all buttons, power switch and USB-C, light-bar windows, battery bay, lens-mount interface, and a cover held with M3 screws into brass heat-set inserts. A fit-test print comes first
 - [ ] Power: BMS, charger, fuse, buck; full-load, charging and low-battery cutoff tests
 - [ ] Play a match and log problems
-- [ ] After the button version works, try an automatic return after 1 minute
 - [ ] Last: add the precision emitter (40 mm, 100 mm lens) and the Marksman Rifle; check precision hits at 50 m
 
 Exit test: 30 minutes of play without a reset or loose wire.
@@ -366,7 +366,7 @@ Exit test: 30 minutes of play without a reset or loose wire.
 - [ ] Draw schematic and layout in KiCad, then review together (section 9 gates)
 - [ ] Order five boards, bring up one, then assemble the rest
 - [ ] Print the V1 frame with a sprung trigger
-- [ ] Build vests (3 receivers front, 3 back) with a locking, breakaway cable
+- [ ] Build vests (1 receiver front, 1 back; plus 1 on the gun) with a locking, breakaway cable
 - [ ] Reserve a display connector on the PCB (SPI, power, backlight control) and frame space for the 2" screen
 - [ ] Once the gun works without it, add the screen and check readability in sunlight
 
@@ -519,7 +519,8 @@ Settled; don't revisit without new information.
 ## 15. Open questions, assumptions and risks
 
 ### Verify when parts arrive
-- **IP2326:** does it have three battery pads (B+, middle, B−)? Without the middle pad it charges without balancing.
+- **IP2326:** does it have three battery pads (B+, middle, B−)? Without the middle pad it charges without balancing. The pad is optional: the BMS watches each cell either way.
+- **BMS:** the ordered "Balance" version should balance during charge on its own; confirm from the board.
 - **BMS:** confirm the pad labels and connection order from the listing, and that it handles at least 5 A continuous (listed 20 A).
 - **Acrylic beam lens:** the focal length (about 24 mm) was computed from the listing drawing, assuming standard acrylic and a spherical surface. Measure it.
 - **LED emission point:** measure the offset behind the dome tip once.
@@ -533,13 +534,14 @@ Settled; don't revisit without new information.
 - BPW34 sensitivity at 650 nm is about 0.4 A/W. That's why the laser pass mark has margin.
 - 330 Ω strip data resistor and 1000 µF strip capacitor: common practice.
 
-### Game design questions
-- [ ] Ammo per shot for each weapon
-- [ ] Auto-reload when the magazine is empty, or button only?
-- [ ] Should the shield block all shot types?
-- [ ] After playtests, does an automatic 1-minute return beat the button?
-- [ ] Sensors on the gun or head in V1, as well as the vest?
-- [ ] Health regeneration: yes or no, and at what rate?
+### Game design hypotheses
+Working hypotheses, to revisit after playtests:
+- Ammo per shot: damage ÷ 5 (proposal, section 2)
+- Reload: button only, no auto-reload
+- Shield blocks all shot types
+- No automatic return; button chord only
+- V1 sensors: 1 on the gun, 2 on the vest (front and back)
+- Health regenerates 1/s. Open: start only some seconds after the last hit?
 
 ### Risks
 | Risk | Response |
