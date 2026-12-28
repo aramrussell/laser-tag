@@ -199,8 +199,8 @@ Fit the ESP32 and plug in USB. R+ should read about 4.6–5.1 V and M+ 3.3 V. If
 | ✓ | ID | From | To | Part or color | Note |
 |---|---|---|---|---|---|
 | ☐ | E3 | R-g32 | R-g36 | 22 Ω ½ W | Emitter current |
-| ☐ | P11 | Buck OUT+ | R+ rail, row 17 | red wire | Through a thin solid tail |
-| ☐ | P12 | Buck OUT− | R− rail, row 17 | black wire | Through a thin solid tail |
+| ☐ | P11 | Buck OUT+ | R+ rail, row 60 | red wire | Thin solid tail. Run flat off the row 63 end |
+| ☐ | P12 | Buck OUT− | R− rail, row 60 | black wire | Thin solid tail. Run flat off the row 63 end |
 | ☐ | S1w | Switched pack | L-a10 | red wire | From buck IN+. Up to 8.4 V: touches nothing else |
 | ☐ | S1 | L-d10 | L-d16 | 100 kΩ | Divider top |
 | ☐ | S2 | L-c16 | L− rail, row 15 | 33 kΩ | Divider bottom |
@@ -209,7 +209,7 @@ Fit the ESP32 and plug in USB. R+ should read about 4.6–5.1 V and M+ 3.3 V. If
 <!-- end -->
 
 - **E3:** pull the 39 Ω and fit 22 Ω ½ W in the same holes.
-- **P11 and P12:** 18 AWG wire is too thick for breadboard holes. Solder a short tail of 22 AWG solid wire or a header pin to each. The same goes for the strip's 20 AWG (D7, D8) if it's tight.
+- **P11 and P12:** the buck sits past the row 63 end ([plan §13](../../docs/plan.md#13-cad)). Run both wires flat toward it, below the receiver domes. 18 AWG wire is too thick for breadboard holes. Solder a short tail of 22 AWG solid wire or a header pin to each. The same goes for the strip's 20 AWG (D7, D8) if it's tight.
 
 **Checks, in order**
 

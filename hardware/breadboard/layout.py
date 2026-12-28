@@ -142,8 +142,8 @@ two(3, "PD3", "res", "1 kΩ", "Rc50", "Rf50", "Photodiode load")
 wire(3, "PD3w", "Ra50", "M-51", "black", "Load to GND")
 
 # ---------- Phase 4: 5 V from the buck, battery sense ----------
-lead(4, "P11", "R+17", "red", "Buck OUT+", "R", "Through a thin solid tail", [(30.5, 16.6)])
-lead(4, "P12", "R-17", "black", "Buck OUT−", "R", "Through a thin solid tail", [(31.5, 17.4)])
+lead(4, "P11", "R+60", "red", "Buck OUT+", "R", "Thin solid tail. Run flat off the row 63 end", [(30.5, 58.6)])
+lead(4, "P12", "R-60", "black", "Buck OUT−", "R", "Thin solid tail. Run flat off the row 63 end", [(31.5, 59.4)])
 lead(4, "S1w", "La10", "red", "Switched pack", "L", "From buck IN+. Up to 8.4 V: touches nothing else")
 two(4, "S1", "res", "100 kΩ", "Ld10", "Ld16", "Divider top")
 two(4, "S2", "res", "33 kΩ", "Lc16", "L-15", "Divider bottom")

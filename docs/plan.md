@@ -533,12 +533,32 @@ Hands-on measurements the automated tests can't make. Record results in the last
 - **Fit tests:** print small test pieces first; the owner reports measurements or photos. A tolerance test sets the clearances used everywhere.
 - **Parts, in order:**
   1. **Lens mounts:** a tube about one focal length long, with a lens seat and retaining ring, matte black inside. LED seat: fixed with shims, or a one-off adjustable test mount. Bolt-on base with a standard hole pattern; V2 attachments use the same interface.
-  2. **Breadboard frame:** a flat plate holding the breadboard, battery holder, buck, speaker and lens mounts. Emitters and receivers sit at fixed heights so two rigs face each other.
+  2. **Breadboard frame:** two flat plates that bolt together, one for the breadboards and one for the power bay (needed from phase 4). As one piece, about 170 × 260 mm, it wouldn't fit the MK4's 250 × 210 mm bed. Emitters and receivers sit at fixed heights so two rigs face each other. Placement and mounting below.
   3. **MVP enclosure** (after the perfboard layout is fixed):
      - Simple toy-gun shape with a pivoting trigger on the microswitch.
      - Holes for 4 buttons, the power switch and USB-C.
      - Light-bar windows, battery bay, lens-mount interface.
      - Cover held with M3 screws into brass heat-set inserts.
+- **Breadboard frame placement** (decided December 28, 2026). Rows and edges as in [`hardware/breadboard/`](../hardware/breadboard/README.md): row 1 is the USB end, the right edge faces the other unit. Only the amp and the small circuits sit on the breadboard. Mounting methods are proposals until a fit test.
+
+  | Part | Position | Mounting |
+  |---|---|---|
+  | Two joined 830s | Breadboard plate | Shallow rim, plus screwed corner clips |
+  | Speaker | Right of rows 1–20, facing up | Recess and a screwed ring on the rim, not touching the cone |
+  | Aim laser | Right edge, rows 25–29, parallel to the beam lens | Split clamp with one M3 screw; adjustable |
+  | Beam lens mount | Right edge, about rows 32–41 | M3 into inserts, slotted holes |
+  | Receivers | Right edge, rows 52–62 | On the breadboard; keep the space in front open |
+  | Precision lens (late MVP) | Bolt holes further out; its 40 mm mount would overlap the beam lens | M3 into inserts; LED on longer leads |
+  | Trigger microswitch | Left edge, near row 25 | Screws through its own holes |
+  | LED strip | Left edge, two parallel lengths: LEDs 1–15 (bars) and 16–28 (team, muzzle) | Shallow channel; its own adhesive if it has any, else thin double-sided tape |
+  | Power switch (KCD1) | Left edge, by the bay | Snaps into a panel cutout |
+  | Charger | Bay, USB-C flush with the left edge | Pocket with a back stop, plus a screwed bar |
+  | BMS, buck | Bay: BMS in the middle, buck on the right near row 63, a few cm from the receivers | Pocket plus a screwed bar on the board edges; open above for air |
+  | Fuse holder | Bay, reachable | Clip or zip tie |
+  | Cells | Far end of the bay | Printed holder, bolted down, plus a strap |
+  | Wires | Along the edges | Zip-tie slots by every off-board part |
+
+  Measure before modeling: joined breadboards, cell holder, BMS, charger, buck, speaker, microswitch, KCD1 cutout, LED and receiver heights. The plate sizes are estimates.
 - **V2 attachments** (removable, same interface):
   - Sniper: 50 mm, 300 mm lens, about 30 cm barrel, adjustable aim-laser mount, ideally a scope.
   - Short-range blast: IR LED array, no lens.
