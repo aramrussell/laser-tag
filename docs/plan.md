@@ -357,12 +357,22 @@ Each stage ends with an exit test that must pass before the next begins. Dates a
 - [x] Order stage 1 parts (section 11)
 
 ### 1. Breadboard (original target Dec 27, 2026; to reset)
+Built in phases. Each adds one subsystem to both units and must pass its test before the next goes on. Phases 0-3 run on USB power only; the battery arrives in phase 4, once the logic works.
+
+| Phase | Adds to the breadboard | Firmware steps, in order | Exit test |
+|---|---|---|---|
+| 0. Board bring-up | Nothing: bare boards on USB | Flash and serial; read flash and PSRAM size; find the RGB LED pin (38 or 48); test mode on | Clone unknowns settled (section 15) |
+| 1. IR link | Beam emitter driver (39 Ω) and 1 receiver, units facing each other | Send; receive; decode; hits change health | Bench script: shots decode, corrupt frames rejected, no false hits |
+| 2. Inputs and full game | Trigger, 4 buttons, receivers 2 and 3 | Debounce; fire and reload; shield; chords, out and return; duplicate hits across receivers | Bench script plays a full game over serial, then every real button is pressed once |
+| 3. Feedback | SN74HCT125N and LED strip, then amp and speaker, then laser | Strip; bars and flashes; sounds; laser toggle. Brightness and volume capped for USB (about 500 mA) | Lights, sounds and laser follow the game |
+| 4. Battery power | BMS, charger, fuse, switch, buck, battery sense; USB unplugged; emitter resistor 39 Ω to 22 Ω | Battery reading; low-battery cutoff; remove the USB caps | Power tests in section 12 |
+| 5. Optics and range | Beam lens mount | Tune the receive tolerance if needed | Lens focus, then the stage exit test |
+
+Alongside the phases:
 - [ ] Quick-test each part on arrival; measure every lens's real focal length with sunlight and update the CAD
-- [ ] Build the bench rig and serial test script before adding game features
+- [ ] Write the serial bench script (before phase 1)
 - [ ] Print a flat breadboard frame: a plate holding the breadboard, battery holder, buck, speaker and lens mounts, with the IR emitters and receivers at fixed heights so two rigs face each other
-- [ ] Send and decode shots between two units
-- [ ] Add health, ammo, shield, reload, return to game and team select
-- [ ] Print standalone lens mounts (tube, lens seat, adjustable LED sled, bolt-on base), focus each lens and check LED current (section 12)
+- [ ] Print standalone lens mounts (tube, lens seat, adjustable LED sled, bolt-on base) before phase 5
 
 Exit test: 20 m hits outdoors in shade, with no false hits over 200 shots.
 
@@ -370,10 +380,10 @@ Exit test: 20 m hits outdoors in shade, with no false hits over 200 shots.
 Iterative: get the basic functions working first, then add lenses, more emitters and the remaining features. Everything below must be done before switching to the V1 PCB.
 
 - [ ] Move to perfboard with sockets: modules and reusable parts plug in, wires use connectors
-- [ ] Add the speaker, sound effects and the Assault Rifle on the beam emitter
-- [ ] Add the aim laser and calibrate it (section 12)
+- [ ] Replace the placeholder beeps with real sound effects and weapon announcements
+- [ ] Calibrate the aim laser (section 12)
 - [ ] CAD and print a simple toy-gun enclosure: moving trigger on the microswitch, holes for all buttons, power switch and USB-C, light-bar windows, battery bay, lens-mount interface, and a cover held with M3 screws into brass heat-set inserts. A fit-test print comes first
-- [ ] Power: BMS, charger, fuse, buck; full-load, charging and low-battery cutoff tests
+- [ ] Repeat the full-load and low-battery cutoff tests on the perfboard build
 - [ ] Play a match and log problems
 - [ ] Last: add the precision emitter (40 mm, 100 mm lens) and the Marksman Rifle; check precision hits at 50 m
 
