@@ -47,10 +47,14 @@ DIMS = {
     "chg_l": (30, "estimate", "IP2326 board, USB-C end to back"),
     "chg_w": (20, "estimate", "IP2326 board"),
     "chg_t": (6, "estimate", "IP2326 board with its tallest part"),
-    "holder_l": (85, "estimate", "two-cell holder, along the cells"),
-    "holder_w": (50, "estimate", "two-cell holder, across the cells"),
-    "holder_h": (25, "estimate", "two-cell holder with cells"),
-    "holder_hole_dx": (60, "estimate", "spacing of its two mounting holes, along the cells"),
+    # One cell per holder, two holders per gun; read from the owner's 21700 holder STL
+    "holder_l": (96, "measured", "along the cell"),
+    "holder_w": (25.2, "measured", "across the cell"),
+    "holder_h": (25, "estimate", "base to the top of the cell; the holder alone is 20.4"),
+    "holder_gap": (1, "design", "between the two holders"),
+    "holder_hole_1": (3.5, "measured", "round countersunk hole, from the rounded end"),
+    "holder_hole_2": (29.5, "measured", "center of the 14 x 5 slot in the sliding block"),
+    "holder_hole_3": (78.5, "measured", "center of the 5.2 x 3.2 countersunk slot"),
     "fuse_l": (40, "estimate", "inline fuse holder body"),
     "fuse_w": (20, "estimate", "inline fuse holder body"),
     # Beam emitter and lens stand-ins, for the clearance checks

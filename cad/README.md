@@ -26,7 +26,7 @@ Calipers, in mm, one decimal. Send what you have; parts still in the mail can wa
 | 2 | KCD1 switch | Body width and length just behind the bezel (the cutout); bezel size; depth to the terminal tips; panel thickness the clips allow |
 | 3 | Microswitch | Length, width, thickness; hole diameter; hole spacing both ways; how far the lever sticks out |
 | 4 | M3 inserts | Outer diameter at both ends; length |
-| 5 | Cell holder | Printed outside length, width, height; mounting holes, if any |
+| 5 | ~~Cell holder~~ | Done: read from its STL |
 | 6 | Speaker | Outer diameter; depth; width of the flat rim |
 | 7 | Charger (IP2326) | Length from the USB-C end; width; tallest part; how far the USB-C sticks out |
 | 8 | BMS and buck | Length, width, tallest part |
@@ -40,9 +40,12 @@ Calipers, in mm, one decimal. Send what you have; parts still in the mail can wa
 | Plate to plate, into the seam | M3 × 10 | 6 |
 | Microswitch | M3 × 16 | 2 |
 | Laser clamp | M3 × 25 | 1 |
-| Cell holder | Depends on the holder | 2 |
+| Cell holders, two outer holes each | M3 × 8 flat head | 4 |
+| Cell holders, long middle slot (optional) | M3 × 8 flat head, left loose | 2 |
 
-32 inserts per frame, 8 of them for the two lens patterns. Bolt the plates together before fitting the cells: they block the screwdriver.
+36 inserts per frame, 8 of them for the two lens patterns. The long middle slot is in the holder's spring-loaded block: a tight screw there stops the spring from gripping the cell, and a raised head touches the cell (about 0.4 mm of room). Try the two outer screws alone first.
+
+Bolt the plates together before fitting the cells: they block the screwdriver.
 
 ## Files
 - [params.py](params.py): every size, marked `measured`, `listing`, `estimate` or `design`. Change numbers only here.

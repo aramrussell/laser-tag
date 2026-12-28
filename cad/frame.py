@@ -33,7 +33,7 @@ BMS = (28, -198)
 BUCK = (79, -198)
 CHG = (XL + WALL + C + P["chg_l"] / 2, -200)  # front wall flush with the edge
 KCD_Y = -236
-HOLDER = (62.5, -247)
+HOLDER = (58, -247)  # center of the pair
 FUSE = (126, -245)  # lies along y
 CLIPS = [(-10, BB_Y1 + C + 4.4, 0, -1), (80, BB_Y1 + C + 4.4, 0, -1),
          (-13, BB_Y0 - C - 4.4, 0, 1), (BB_X1 + C + 4.4, -158, -1, 0)]  # screw x, y, direction to the board
@@ -172,6 +172,11 @@ def bars():
     return out
 
 
+def holder_ys():
+    d = (P["holder_w"] + P["holder_gap"]) / 2
+    return HOLDER[1] - d, HOLDER[1] + d
+
+
 def power_bay():
     b = Build()
     y1 = SEAM
@@ -192,13 +197,16 @@ def power_bay():
     for x, y, d, top, axis in bars().values():
         for s in (-1, 1):
             b.boss(x + (s * d if axis == "x" else 0), y + (s * d if axis == "y" else 0), top)
-    # Cell holder: two inserts, plus slots for a strap over the cells
+    # Two cell holders on cross ribs, three inserts each, plus slots for a strap over the cells
     hx, hy = HOLDER
-    for s in (-.5, .5):
-        b.add.append(box(hx + s*P["holder_hole_dx"] - 6, hx + s*P["holder_hole_dx"] + 6, hy - 25, hy + 25, BASE, PAD))
-        b.insert(hx + s * P["holder_hole_dx"], hy, PAD)
+    half = P["holder_w"] + P["holder_gap"] / 2
+    for i in (1, 2, 3):
+        x = hx - P["holder_l"] / 2 + P[f"holder_hole_{i}"]
+        b.add.append(box(x - 6, x + 6, hy - half, hy + half, BASE, PAD))
+        for y in holder_ys():
+            b.insert(x, y, PAD)
     for s in (-1, 1):
-        y = hy + s * (P["holder_w"] / 2 + 3)
+        y = hy + s * (half + 3)
         b.cut.append(box(hx - 10, hx + 10, y - 1.5, y + 1.5, -1, BASE + 1))
     # KCD1 panel, long side upright, with two gussets
     kl, kw = P["kcd1_cut_l"], P["kcd1_cut_w"]
@@ -209,7 +217,7 @@ def power_bay():
         b.add.append(Pos(0, y, 0) * extrude(Plane.XZ * tri, -2.5))
     for y in (FUSE[1] - 10, FUSE[1] + 10):
         b.ties(FUSE[0], y, P["fuse_w"] + 5, "y")
-    for x, y, along in ((110, -210, "x"), (5, -226, "x"), (5, -262, "x"), (-22, -262, "x")):
+    for x, y, along in ((110, -210, "x"), (-3, -230, "x"), (-3, -262, "x"), (-22, -262, "x")):
         b.ties(x, y, along=along)
     return b
 
@@ -261,10 +269,11 @@ def stand_ins():
         "bms": box(BMS[0]-P["bms_l"]/2, BMS[0]+P["bms_l"]/2, BMS[1]-P["bms_w"]/2, BMS[1]+P["bms_w"]/2, BASE, BASE+P["bms_t"]),
         "buck": box(BUCK[0]-P["buck_w"]/2, BUCK[0]+P["buck_w"]/2, BUCK[1]-P["buck_l"]/2, BUCK[1]+P["buck_l"]/2, BASE, BASE+P["buck_t"]),
         "charger": box(CHG[0]-P["chg_l"]/2, CHG[0]+P["chg_l"]/2, CHG[1]-P["chg_w"]/2, CHG[1]+P["chg_w"]/2, BASE, BASE+P["chg_t"]),
-        "cells": box(HOLDER[0]-P["holder_l"]/2, HOLDER[0]+P["holder_l"]/2, HOLDER[1]-P["holder_w"]/2, HOLDER[1]+P["holder_w"]/2, PAD, PAD+P["holder_h"]),
         "fuse": box(FUSE[0]-P["fuse_w"]/2, FUSE[0]+P["fuse_w"]/2, FUSE[1]-P["fuse_l"]/2, FUSE[1]+P["fuse_l"]/2, BASE, BASE+20),
         "kcd1": box(kx, XL+P["kcd1_depth"], KCD_Y-P["kcd1_cut_w"]/2, KCD_Y+P["kcd1_cut_w"]/2, BASE+4, BASE+4+P["kcd1_cut_l"]),
     }
+    for i, y in enumerate(holder_ys()):
+        s[f"cell_{i+1}"] = box(HOLDER[0]-P["holder_l"]/2, HOLDER[0]+P["holder_l"]/2, y-P["holder_w"]/2, y+P["holder_w"]/2, PAD, PAD+P["holder_h"])
     for name, (x, y, n, axis) in STRIPS.items():
         a, b = P["strip_w"] / 2, n * P["strip_pitch"] / 2
         a, b = (a, b) if axis == "y" else (b, a)
