@@ -40,6 +40,10 @@ everything = plates | small | parts
 hits = [(a, b, v) for (a, x), (b, y) in combinations(everything.items(), 2) if (v := overlap(x, y)) > .01]
 check(not hits, f"no overlaps among {len(everything)} parts {[(a, b, round(v, 1)) for a, b, v in hits]}")
 
+for name in f.STRIPS:
+    b = parts[f"strip_{name}"].bounding_box()
+    check(b.min.Y > f.SEAM and b.max.Y < P["top_y"] and b.min.X > f.XL and b.max.X < f.XR,
+          f"LED segment {name} is wholly on the breadboard plate")
 for name, p in paths.items():
     bad = [n for n, s in everything.items() if overlap(p, s) > .01]
     check(not bad, f"clear: {name} {bad}")

@@ -19,18 +19,20 @@ RX_Z = BB_TOP + P["rx_axis_h"]
 BEAM_Y, PREC_Y = row_y(P["beam_row"]), row_y(P["prec_row"])
 
 # Positions of the off-board parts
-STRIPS = {"bars": (-23, 15), "team": (-35.6, 13)}  # channel center x, LED count
-STRIP_Y1 = 10
+# LED segments: center x, y, LED count, direction. Three bars side by side, team colors on opposite sides
+_BAR_Y = 11 - 2.5 * P["strip_pitch"]
+STRIPS = {"health": (-48.2, _BAR_Y, 5, "y"), "shield": (-35.6, _BAR_Y, 5, "y"), "ammo": (-23, _BAR_Y, 5, "y"),
+          "team_left": (-23, -130, 4, "y"), "team_right": (126, -140, 4, "x"), "muzzle": (152.8, _BAR_Y, 5, "y")}
 SPK = (120, -20)
 SPK_ANGLES = (90, 210, 330)
 SPK_Z = P["speaker_depth"] + 1  # rim seat; the magnet passes through the plate
 LASER_Y = -61
 LASER_X0 = 92
-MSW = (-53, row_y(25))
+MSW = (XL + P["msw_w"] / 2 + 3, -91)  # below the bars
 BMS = (28, -198)
 BUCK = (79, -198)
-CHG = (XL + WALL + C + P["chg_l"] / 2, -253.5)  # front wall flush with the edge
-KCD_Y = -285.5
+CHG = (XL + WALL + C + P["chg_l"] / 2, -200)  # front wall flush with the edge
+KCD_Y = -236
 HOLDER = (62.5, -247)
 FUSE = (126, -245)  # lies along y
 CLIPS = [(-10, BB_Y1 + C + 4.4, 0, -1), (80, BB_Y1 + C + 4.4, 0, -1),
@@ -93,14 +95,15 @@ class Build:
             cx, cy = (x, y + s * gap / 2) if along == "x" else (x + s * gap / 2, y)
             self.cut.append(box(cx - sx/2, cx + sx/2, cy - sy/2, cy + sy/2, -1, BASE + 1))
 
-    def strips(self, y0, y1):
-        """Channel walls between y0 and y1, stopping at each strip's end."""
+    def strips(self):
+        """A channel per LED segment, open at both ends for the jumper wires."""
         w = P["strip_w"] / 2 + C
-        for x, n in STRIPS.values():
-            lo, hi = max(y0, STRIP_Y1 - n * P["strip_pitch"] - 1), min(y1, STRIP_Y1 + 1)
-            if hi > lo:
-                for s in (-1, 1):
-                    self.add.append(box(*sorted((x + s*w, x + s*(w + 1.5))), lo, hi, BASE, BASE + 2))
+        for x, y, n, axis in STRIPS.values():
+            h = n * P["strip_pitch"] / 2
+            for s in (-1, 1):
+                a, b = sorted((s * w, s * (w + 1.5)))
+                self.add.append(box(x + a, x + b, y - h, y + h, BASE, BASE + 2) if axis == "y"
+                                else box(x - h, x + h, y + a, y + b, BASE, BASE + 2))
 
     def part(self):
         body = self.add[0]
@@ -138,14 +141,13 @@ def breadboard_plate():
     b.cut += [cyl(sx, sy, SPK_Z, SPK_Z + 5, r), cyl(sx, sy, -1, SPK_Z + 1, r - P["speaker_rim"])]
     for a in (30, 150, 270):
         b.cut.append(Pos(sx, sy, BASE + 7) * Rot(0, 0, a) * Pos(r, 0, 0) * Rot(45, 0, 0) * Box(12, 8, 8))  # diamond: prints without a bridge
-    # Microswitch pad on a tab
+    # Microswitch pad
     mx, my = MSW
     w, l = P["msw_w"], P["msw_l"]
-    b.add += [plate(mx - w/2 - 3, XL + 8, my - l/2 - 5, my + l/2 + 5),
-              box(mx - w/2 - 3, mx + w/2 + 2, my - l/2 - 3, my + l/2 + 3, BASE, PAD)]
+    b.add.append(box(mx - w/2 - 3, mx + w/2 + 3, my - l/2 - 3, my + l/2 + 3, BASE, PAD))
     for s in (-.5, .5):
         b.insert(mx + s * P["msw_hole_dy"], my + s * P["msw_hole_dx"], PAD)
-    b.strips(SEAM, P["top_y"])
+    b.strips()
     # Seam flanges: inserts pressed in from the seam face
     for f0, f1 in FLANGES:
         b.add.append(box(f0, f1, SEAM, SEAM + 8, 0, FLANGE_TOP))
@@ -155,7 +157,7 @@ def breadboard_plate():
     # Alignment notches: facing frames line up beam to receiver
     for y in (BEAM_Y, row_y(61)):
         b.cut.append(Pos(XR, y, BASE / 2) * Rot(0, 0, 45) * Box(3, 3, BASE + 2))
-    for x, y, along in ((99, -135, "x"), (128, -55, "x"), (-14, -168.5, "y"), (72, -169, "y"), (90, -169, "y")):
+    for x, y, along in ((99, -155, "x"), (128, -55, "x"), (-44, -118, "x"), (-44, -160, "x"), (-14, -168.5, "y"), (72, -169, "y"), (90, -169, "y")):
         b.ties(x, y, along=along)
     return b
 
@@ -207,8 +209,7 @@ def power_bay():
         b.add.append(Pos(0, y, 0) * extrude(Plane.XZ * tri, -2.5))
     for y in (FUSE[1] - 10, FUSE[1] + 10):
         b.ties(FUSE[0], y, P["fuse_w"] + 5, "y")
-    b.strips(P["bay_y"], y1)
-    for x, y, along in ((110, -210, "x"), (112, -285, "y"), (5, -285, "y"), (60, -285, "y"), (0, -225, "x")):
+    for x, y, along in ((110, -210, "x"), (5, -226, "x"), (5, -262, "x"), (-22, -262, "x")):
         b.ties(x, y, along=along)
     return b
 
@@ -264,8 +265,10 @@ def stand_ins():
         "fuse": box(FUSE[0]-P["fuse_w"]/2, FUSE[0]+P["fuse_w"]/2, FUSE[1]-P["fuse_l"]/2, FUSE[1]+P["fuse_l"]/2, BASE, BASE+20),
         "kcd1": box(kx, XL+P["kcd1_depth"], KCD_Y-P["kcd1_cut_w"]/2, KCD_Y+P["kcd1_cut_w"]/2, BASE+4, BASE+4+P["kcd1_cut_l"]),
     }
-    for name, (x, n) in STRIPS.items():
-        s[f"strip_{name}"] = box(x-P["strip_w"]/2, x+P["strip_w"]/2, STRIP_Y1-n*P["strip_pitch"], STRIP_Y1, BASE, BASE+2.5)
+    for name, (x, y, n, axis) in STRIPS.items():
+        a, b = P["strip_w"] / 2, n * P["strip_pitch"] / 2
+        a, b = (a, b) if axis == "y" else (b, a)
+        s[f"strip_{name}"] = box(x - a, x + a, y - b, y + b, BASE, BASE + 2.5)
     for i, row in enumerate((61, 57, 53)):
         s[f"receiver_{i+1}"] = box(68, 76, row_y(row)-3, row_y(row)+3, BB_TOP, RX_Z+4) + cyl_x(76, 78, row_y(row), RX_Z, 2.5)
     return s

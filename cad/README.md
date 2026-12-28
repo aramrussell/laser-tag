@@ -6,7 +6,7 @@ Two flat plates that bolt together, plus clips, bars, a speaker ring and a laser
 
 ![Assembled](previews/assembled.png)
 
-Gray is printed, orange is the small printed parts, blue is stand-ins for the real parts.
+Gray is printed, orange is the small printed parts, blue is stand-ins for the real parts. LED segments: red health, blue shield, green ammo, purple team, yellow muzzle.
 
 ## Fit test
 One flat piece, 112 × 62 × 8 mm, about 15 g, no supports. Use the filament and profile you'll use for the frame.

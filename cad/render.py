@@ -34,7 +34,9 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     plates = [(mesh(s), PRINTED, 1) for s in (f.breadboard_plate().part(), f.power_bay().part())]
     small = [(mesh(s), SMALL, 1) for s in f.small_parts().values()]
-    real = [(mesh(s), REAL, 1) for s in f.stand_ins().values()]
+    led = {"strip_health": "#d33a3a", "strip_shield": "#3a4fd3", "strip_ammo": "#2fa84f",
+           "strip_team_left": "#a05ad0", "strip_team_right": "#a05ad0", "strip_muzzle": "#f0c020"}
+    real = [(mesh(s), led.get(n, REAL), 1) for n, s in f.stand_ins().items()]
     paths = [(mesh(s), "#dd3333", .25) for s in f.clear_paths().values()]
     shot("assembled", plates + small + real, (1, -1.1, 1.3), 1.25)
     shot("assembled_top", plates + small + real, (0, 0, 1), 1.25, up=(0, 1, 0))

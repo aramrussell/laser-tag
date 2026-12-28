@@ -550,8 +550,8 @@ Hands-on measurements the automated tests can't make. Record results in the last
   | Beam lens mount | Right edge, about rows 32–41 | M3 into inserts, slotted holes |
   | Receivers | Right edge, rows 52–62 | On the breadboard; keep the space in front open |
   | Precision lens (late MVP) | Bolt holes further out; its 40 mm mount would overlap the beam lens | M3 into inserts; LED on longer leads |
-  | Trigger microswitch | Left edge, near row 25 | Screws through its own holes |
-  | LED strip | Left edge, two parallel lengths: LEDs 1–15 (bars) and 16–28 (team, muzzle) | Shallow channel; its own adhesive if it has any, else thin double-sided tape |
+  | Trigger microswitch | Left edge, near row 37, below the bars | Screws through its own holes |
+  | LED strip, cut into 6 segments | Left edge: health, shield and ammo bars side by side, team (4) below them. Right side: muzzle (5) by the speaker, team (4) below the lens bolts | Shallow channel each; its own adhesive if it has any, else thin double-sided tape |
   | Power switch (KCD1) | Left edge, by the bay | Snaps into a panel cutout |
   | Charger | Bay, USB-C flush with the left edge | Pocket with a back stop, plus a screwed bar |
   | BMS, buck | Bay: BMS in the middle, buck on the right near row 63, a few cm from the receivers | Pocket plus a screwed bar on the board edges; open above for air |
@@ -562,9 +562,8 @@ Hands-on measurements the automated tests can't make. Record results in the last
   Measuring list, fit test and screws: [`cad/README.md`](../cad/README.md).
 - **Breadboard frame design** (December 28, 2026; provisional, mounting not yet confirmed by the owner):
   - **Tool:** build123d, with PyVista for previews. Exact solids, STEP and STL from plain Python; pinned in `environment.yml`.
-  - **Size:** breadboard plate 211 × 186 mm, power bay 190 × 125 mm, about 310 mm long together. Larger than the first estimate because of the strip and the speaker.
-  - **LED strip:** 15 LEDs are 249 mm long, so the strip runs onto the bay. Print the bay before phase 3, or let the strip's end hang free.
-  - **Bay's left edge:** the strip ends first, then the charger, then the switch.
+  - **Size:** breadboard plate 216 × 186 mm, power bay 216 × 109 mm, about 295 mm long together. Larger than the first estimate because of the LED segments and the speaker.
+  - **LED segments** (owner's decision, December 28): the strip is cut into health 5, shield 5, ammo 5, team 4 + 4 and muzzle 5. All sit on the breadboard plate, so phase 3 doesn't need the bay. Still one data line, chained in the firmware's order: health → shield → ammo → team left → team right → muzzle. Each of the 5 joints needs three jumpers (+5V, data, GND), DOUT to the next DIN. Point all three bars' arrows the same way so they fill in the same direction.
   - **Height:** ribs lift the breadboards 4 mm so a 29 mm lens tube clears the plate. Beam axis about 22.5 mm above the table, receivers about 28.5 mm (both estimates).
   - **Facing frames:** notches on the right edge mark the beam and gun-receiver rows. Match each notch to the other frame's opposite one.
   - **Laser clamp:** one screw grips the laser and lets it turn sideways; tilt it with a shim.
