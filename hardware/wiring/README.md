@@ -17,7 +17,7 @@ One gun on the breadboard, its power side, and the bench-rig variant. Drawn Dece
 - **Unplug the battery whenever the ESP32 is on USB** (the clone's 5V pin may have no diode, so the buck would back-feed the laptop).
 - One ground: P−, buck OUT−, ESP32 GND and every circuit's return on the same breadboard rail.
 - Check every transistor's pinout with the meter before fitting (onsemi TO-92 is E-B-C, flat face toward you, leads down; other makers differ).
-- Breadboard rails: top pair = +5V / GND, bottom pair = 3V3 / GND. Never bridge 5V to 3V3.
+- Breadboard rails: outer pairs = +5V / GND, middle pair = 3V3 / GND. Never bridge 5V to 3V3. Hole-by-hole layouts: [breadboard/](../breadboard/README.md).
 
 ## 1. Power side ([power.svg](power.svg))
 
