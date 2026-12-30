@@ -40,10 +40,10 @@ Calipers, in mm, one decimal. Send what you have; parts still in the mail can wa
 | Plate to plate, into the seam | M3 × 10 | 6 |
 | Microswitch | M3 × 16 | 2 |
 | Laser clamp | M3 × 25 | 1 |
-| Cell holders, two outer holes each | M3 × 8 flat head | 4 |
-| Cell holders, long middle slot (optional) | M3 × 8 flat head, left loose | 2 |
+| Cell holder, four side holes | M3 × 6 socket cap | 4 |
+| Cell holder, shared middle hole | M3 × 8 socket cap | 1 |
 
-36 inserts per frame, 8 of them for the two lens patterns. The long middle slot is in the holder's spring-loaded block: a tight screw there stops the spring from gripping the cell, and a raised head touches the cell (about 0.4 mm of room). Try the two outer screws alone first.
+35 inserts per frame, 8 of them for the two lens patterns. **Cell holder:** the four side screws hold only 1 mm of plastic under their heads, so tighten them gently. Nothing goes in the long slots: they belong to the sliding spring blocks. The bolt tips at the flat end are live and stick out about 7 mm, so insulate them.
 
 Bolt the plates together before fitting the cells: they block the screwdriver.
 

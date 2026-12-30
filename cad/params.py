@@ -47,14 +47,15 @@ DIMS = {
     "chg_l": (30, "estimate", "IP2326 board, USB-C end to back"),
     "chg_w": (20, "estimate", "IP2326 board"),
     "chg_t": (6, "estimate", "IP2326 board with its tallest part"),
-    # One cell per holder, two holders per gun; read from the owner's 21700 holder STL
-    "holder_l": (96, "measured", "along the cell"),
-    "holder_w": (25.2, "measured", "across the cell"),
-    "holder_h": (25, "estimate", "base to the top of the cell; the holder alone is 20.4"),
-    "holder_gap": (1, "design", "between the two holders"),
-    "holder_hole_1": (3.5, "measured", "round countersunk hole, from the rounded end"),
-    "holder_hole_2": (29.5, "measured", "center of the 14 x 5 slot in the sliding block"),
-    "holder_hole_3": (78.5, "measured", "center of the 5.2 x 3.2 countersunk slot"),
+    # Two-cell holder. Holder axes: x = 0 at the rounded end, y = 0 at the joint between the cells.
+    # To change holder, change only this block.
+    "holder_l": (96, "measured", "along the cells; from the holder's STL"),
+    "holder_w": (49.4, "measured", "across both cells; from the STL"),
+    "holder_h": (25, "estimate", "base to the top of the cells; about 24.2 with a 21.7 mm cell"),
+    "holder_holes": (((3.5, 12.1), (3.5, -12.1), (78.5, 20.9), (78.5, -20.9), (78.5, 0)), "measured", "from the STL"),
+    "holder_slide": ((12, 42), "measured", "x range of the sliding spring blocks, with 2 mm spare"),
+    "holder_axis_z": (13.5, "measured", "cell axis and terminal bolts, above the base"),
+    "holder_tip": (18, "estimate", "room past the flat end: 7 mm of live bolt, ring terminals, nut, insulation"),
     "fuse_l": (40, "estimate", "inline fuse holder body"),
     "fuse_w": (20, "estimate", "inline fuse holder body"),
     # Beam emitter and lens stand-ins, for the clearance checks
