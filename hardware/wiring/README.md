@@ -52,7 +52,7 @@ Each is a low-side NPN switch: load from +5V into the collector, emitter to GND,
 
 | # | From | To | Part | Note |
 |---|---|---|---|---|
-| E1 | **GPIO 4** (J1-4) | Q1 base | 220 Ω | Beam emitter, Q1 = 2N2222 or S8050. Meter the pins first: P2N2222A has C and E swapped |
+| E1 | **GPIO 4** (J1-4) | Q1 base | 220 Ω | Beam emitter, Q1 = 2N4401. Backup 2N2222 or S8050: meter the pins first: P2N2222A has C and E swapped |
 | E2 | Q1 base | GND | 10 kΩ | Pull-down |
 | E3 | +5V | TSAL6100 anode (long lead) | 22 Ω ½ W | ≈ 148 mA pulses |
 | E4 | TSAL6100 cathode (flat) | Q1 collector | wire | |

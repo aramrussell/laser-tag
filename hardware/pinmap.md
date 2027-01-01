@@ -29,7 +29,7 @@ One map for breadboard, MVP and V1, so pins don't move when the PCB comes. Built
 |---|---|---|---|---|---|---|
 | Battery sense (100 k / 33 k + 100 nF) | **1** | J3-4 | ADC | ADC1_CH0 | ADC1 works with Wi-Fi on | MVP |
 | BPW34 photodiode (test rig, 1 k load) | **2** | J3-5 | ADC | ADC1_CH1 | ADC1; next to battery sense. On the gun PCB it can be a spare ADC pin | Breadboard rig |
-| IR TX, beam emitter (2N2222 base, 220 Ω) | **4** | J1-4 | Out | RMT TX ch0 | Plain GPIO, top of J1 | Breadboard |
+| IR TX, beam emitter (2N4401 base, 220 Ω) | **4** | J1-4 | Out | RMT TX ch0 | Plain GPIO, top of J1 | Breadboard |
 | IR TX, precision emitter | **5** | J1-5 | Out | RMT TX ch1 | Next to the beam emitter | MVP (late) |
 | IR RX, gun receiver (TSOP38256) | **6** | J1-6 | In | RMT RX ch4 | Plain GPIO | Breadboard |
 | IR RX, vest front | **7** | J1-7 | In | RMT RX ch5 | MVP: second receiver on the gun | MVP → V1 vest |
