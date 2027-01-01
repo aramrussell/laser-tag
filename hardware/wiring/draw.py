@@ -59,7 +59,7 @@ def gun_drives():
         npn_switch(d, "GPIO 42", "1k", [
             lambda: elm.Resistor().down().label("47Ω+", loc="bottom").label("dimming", loc="top", fontsize=9),
             lambda: elm.Lamp().down().label("laser 5V", loc="bottom").label("red +", loc="top", fontsize=9),
-        ], "2N3904", x=18)
+        ], "2N4401", x=18)
         save(d, "gun-drives")
 
 

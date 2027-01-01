@@ -47,8 +47,8 @@ One Claude Code session per task, all in the sidebar section "laser-tag". Coordi
 ## 1. Goal and key decisions
 
 Build two breadboard guns that can shoot each other, then take them through these stages:
-1. MVP: perfboard inside a printed toy-gun enclosure.
-2. V1: custom PCB, wired vest and color screen.
+1. MVP: a simple carrier PCB, with the modules plugged in, inside a printed toy-gun enclosure.
+2. V1: PCB with chips instead of modules where it pays off, wired vest and color screen.
 3. V2: specialized guns and attachments.
 
 Scale to four players after a working V1.
@@ -139,7 +139,7 @@ GUN
      ┌─────────────────┬──────────────────┬────────────────┼───────────────────┬──────────────────┐
      ▼                 ▼                  ▼                ▼                   ▼                  ▼
   Beam IR emitter  Precision IR      WS2812B strip     MAX98357A +         Aim laser        V1: vibration,
-  (2N4401, MVP)    emitter (MVP)     via SN74HCT125N   4 Ω speaker         (2N3904)         ST7789 screen
+  (2N4401, MVP)    emitter (MVP)     via SN74HCT125N   4 Ω speaker         (2N4401)         ST7789 screen
 
   Power:  USB-C ─► IP2326 charger ─► BMS P+/P− ◄─ BMS ◄─ 2× 21700 (2S)
           BMS P+ ─► 3 A fuse ─► KCD1 switch ─► Mini560 5 V ─► 5 V loads + ESP32 5V pin
@@ -208,7 +208,7 @@ V1 hypothesis: 1 receiver on the gun, plus the 2 on the vest.
 |---|---|---|
 | IR emitter (each of 2) | 2N4401 (backup: 2N2222, then S8050), 220 Ω base, 22 Ω ½ W series from the regulated 5 V | About 130–160 mA pulses. TSAL6100: 100 mA continuous, 200 mA peak at 50% duty with pulses ≤100 µs (ours are about 9 µs); Vf 1.35 V typ, 1.6 V max at 100 mA. 2N4401: 600 mA, Vce(sat) 0.4 V max at 150 mA. The 2N3904 (200 mA) is too close to its limit; common TO-92 MOSFETs don't fully turn on from 3.3 V |
 | Bench rig emitter | Same transistor, 39 Ω | Lower current, for short range |
-| Laser | 2N3904, 1 kΩ base, plus a series dimming resistor (start at 47 Ω, go up) | Module draws under 20 mA. Dim with the fixed resistor, never in firmware |
+| Laser | 2N4401, 1 kΩ base, plus a series dimming resistor (start at 47 Ω, go up) | Module draws under 20 mA. Dim with the fixed resistor, never in firmware |
 | IR receivers | 100 Ω + 4.7 µF on each receiver's supply | Vishay: 33 Ω–1 kΩ and >0.1 µF; filters buck switching noise |
 | LED strip | One chained data line through an SN74HCT125N to 5 V, 330 Ω data resistor, 1000 µF 10 V across strip power | Classic WS2812B needs data at 0.7×VDD (3.5 V), newer batches 2.7 V. Our batch is unknown, so keep the buffer (TTL inputs, VIH 2 V, accept 3.3 V) |
 | Battery sense | 100 k / 33 k divider + 100 nF at the ADC pin | A full 8.4 V pack reads 2.1 V; the ESP32-S3 ADC covers about 0–2.9 V at 12 dB |
@@ -240,14 +240,15 @@ Common practice rather than datasheet values: the 330 Ω strip data resistor, th
 | Item | Job | From |
 |---|---|---|
 | Speaker (MAX98357A I2S + 40 mm 4 Ω 3 W cone) | Shot, hit, reload, shield, out and weapon announcements | MVP |
-| Aim laser (650 nm, 5 V module, 2N3904) | Aim point only; IR receivers can't register it. Calibrated with the photodiode and a reference pen laser. Never aim at faces | MVP |
+| Aim laser (650 nm, 5 V module, 2N4401) | Aim point only; IR receivers can't register it. Calibrated with the photodiode and a reference pen laser. Never aim at faces | MVP |
 | Vibration motor | Feel shots and hits | V1 |
 | ST7789 2.0" 240×320 screen | Purpose to be decided (health, shield, ammo, team status) | V1, after the gun works without it |
 
-### Perfboard rules (MVP)
-- Socket everything so parts move to the PCB later: female header strips and round-pin sockets.
-- Battery and speaker: screw terminals, or solder them to jumpers.
-- Hot glue or zip ties against bumps.
+### Carrier PCB rules (MVP)
+- Two layers, through-hole parts, at most 100 × 100 mm (the cheap price tier).
+- ESP32, amp and buffer chip in sockets. Off-board parts on connectors. Buck, BMS, charger and fuse stay off the board, wired to each other.
+- Same circuits, pins and values as the breadboard. Add test points and mounting holes; keep copper and metal clear of the ESP32's antenna.
+- Zip-tie wires next to their connectors against bumps.
 
 ## 6. Optics
 
@@ -379,13 +380,16 @@ Alongside the phases:
 Exit test: 20 m hits outdoors in shade, with no false hits over 200 shots.
 
 ### 2. MVP (original target Jan 10, 2027; to reset)
-Iterative: get the basic functions working first, then add lenses, more emitters and the remaining features. Everything below must be done before switching to the V1 PCB.
+Iterative: get the basic functions working first, then add lenses, more emitters and the remaining features. Everything below must be done before switching to the V1 PCB. Perfboard was dropped January 1, 2027: it tests nothing electrical that the breadboard can't, costs hours per gun, and five PCBs cost roughly $15–35 delivered (estimate; get a live quote).
 
-- [ ] Move to perfboard with sockets: modules and reusable parts plug in, wires use connectors
+- [ ] Draw the carrier schematic and layout in KiCad (rules in section 5). The schematic can start during the breadboard stage
+- [ ] Measure every real module, print the footprints at 1:1, and 3D-print a dummy board to check the fit in the gun
+- [ ] Pass the section 9 gates, then order five boards. **Order only after breadboard phases 0–5 pass**
+- [ ] Bring up one board on a current-limited supply, then build the second
 - [ ] Replace the placeholder beeps with real sound effects and weapon announcements
 - [ ] Calibrate the aim laser (section 12)
 - [ ] CAD and print a simple toy-gun enclosure: moving trigger on the microswitch, holes for all buttons, power switch and USB-C, light-bar windows, battery bay, lens-mount interface, and a cover held with M3 screws into brass heat-set inserts. A fit-test print comes first
-- [ ] Repeat the full-load and low-battery cutoff tests on the perfboard build
+- [ ] Repeat the full-load and low-battery cutoff tests on the carrier PCB, closed in its enclosure; check heat and Wi-Fi range
 - [ ] Play a match and log problems
 - [ ] Last: add the precision emitter (40 mm, 100 mm lens) and the Marksman Rifle; check precision hits at 50 m
 
@@ -393,7 +397,7 @@ Exit test: 30 minutes of play without a reset or loose wire.
 
 ### 3. V1 (target Mar 14, 2027)
 - [ ] Prototype the vibration motor and vest on modules
-- [ ] Draw schematic and layout in KiCad, then review together (section 9 gates)
+- [ ] Extend the carrier schematic and layout for V1, then review together (section 9 gates)
 - [ ] Order five boards, bring up one, then assemble the rest
 - [ ] Print the V1 frame with a sprung trigger
 - [ ] Build vests (1 receiver front, 1 back; plus 1 on the gun) with a locking, breakaway cable
@@ -467,7 +471,6 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 | M3 nuts | plenty |
 | 21700 holders | print from [this design](https://www.printables.com/model/289705-high-current-1865021700-holders-with-integrated-sp); check length against the cells |
 | Breadboards, jumpers | several |
-| Perfboard | none; buy one 7 × 9 cm double-sided (26 × 31 holes) per gun plus a spare. The MVP circuit passed a rough test fit with the buck and battery parts off the board |
 | USB-C cables | 2 |
 
 **Electronics**
@@ -480,7 +483,7 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 | Six-pin slide switches | 2 |
 | 3 A blade fuses, standard size | plenty |
 | ST7789 2.0" 240×320 TFT (V1) | 1 |
-| Transistors, counted from the kit lists January 1, 2027 | 2N4401 8, 2N2222 6, S8050 5, 2N3904 6. For 5 guns: 10 emitters (8 × 2N4401 + 2 × 2N2222), 5 lasers (2N3904), 5 vibration motors (2N2222, then S8050) |
+| Transistors, counted from the kit lists January 1, 2027 | 2N4401 8. **One type everywhere: 2N4401**, 4 per gun (2 emitters, laser, V1 vibration), so 20 for 5 guns. To buy: 50 ([listing](https://www.aliexpress.com/item/3256807019072073.html)). Backups: 2N2222 6, S8050 5, 2N3904 6 (laser only) |
 | Resistors and capacitors | assume all needed values, incl. 39 Ω (bench rig), 22 Ω ½ W, 1000 µF and 470 µF 10 V |
 
 ### Per-gun bill of materials (MVP)
@@ -489,7 +492,7 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 | ESP32-S3 board | 1 |
 | TSOP38256 receivers | 3 |
 | TSAL6100 + 2N4401 + 220 Ω + 22 Ω ½ W | 2 (beam, then precision late in the MVP) |
-| Laser module + 2N3904 + 1 kΩ + dimming resistor | 1 |
+| Laser module + 2N4401 + 1 kΩ + dimming resistor | 1 |
 | SN74HCT125N + 330 Ω + 1000 µF | 1 |
 | WS2812B LEDs | 28 |
 | MAX98357A + 4 Ω speaker | 1 |
@@ -500,13 +503,32 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 | Battery divider 100 k / 33 k + 100 nF | 1 |
 | Receiver filters 100 Ω + 4.7 µF | 3 |
 
+### To buy for guns 3–5
+Counted January 1, 2027 for five MVP guns, without vests or spares. **Wait until two guns work**, in case a part changes.
+
+| Part | Have | Need | Short |
+|---|---|---|---|
+| ESP32-S3 board | 2 | 5 | 3 |
+| IP2326 charger | 2 | 5 | 3 |
+| Fuse holder | 2 | 5 | 3 |
+| Precision lens, D40 F100 | 2 | 5 | 3 |
+| WS2812B strip, 60/m | 60 LEDs | 140 | 2 m |
+| 12 mm buttons | 10 | 20 | 10 |
+| Trigger microswitch | 4 | 5 | 1 |
+| Speaker | 4 | 5 | 1 |
+| TSOP38256 (DigiKey) | 10 | 15 | 5 |
+| TSAL6100 (DigiKey) | 6 | 10 | 4 |
+| SN74HCT125N (DigiKey) | 2 | 5 | 3 |
+
+Enough for five already: amp, buck, BMS, laser, beam lens, power switch and cells. Carrier PCB connectors and DIP sockets: list them from the finished schematic.
+
 ### Where to order
 | Source | Buy there | Typical delivery |
 |---|---|---|
 | DigiKey | Genuine semiconductors (receivers, IR LEDs, logic, photodiodes) | About a week; $4.99 USPS Ground Advantage |
 | AliExpress (Choice or US warehouse) | Modules and everything else | About 5–12 days |
 | Taobao | Second set of guns (less urgent) | Longer |
-| JLCPCB and LCSC | V1 boards and board parts | Confirm at order time |
+| JLCPCB and LCSC | Carrier and V1 boards, board parts | Confirm at order time |
 
 Import duties on goods from China change often, so check the total at checkout. A carrier may bill duty after delivery.
 
@@ -536,7 +558,7 @@ Hands-on measurements the automated tests can't make. Record results in the last
 - **Parts, in order:**
   1. **Lens mounts:** a tube about one focal length long, with a lens seat and retaining ring, matte black inside. LED seat: fixed with shims, or a one-off adjustable test mount. Bolt-on base with a standard hole pattern; V2 attachments use the same interface.
   2. **Breadboard frame:** two flat plates that bolt together, one for the breadboards and one for the power bay (needed from phase 4). As one piece, about 170 × 260 mm, it wouldn't fit the MK4's 250 × 210 mm bed. Emitters and receivers sit at fixed heights so two rigs face each other. Placement and mounting below.
-  3. **MVP enclosure** (after the perfboard layout is fixed):
+  3. **MVP enclosure** (after the carrier PCB outline is fixed):
      - Simple toy-gun shape with a pivoting trigger on the microswitch.
      - Holes for 4 buttons, the power switch and USB-C.
      - Light-bar windows, battery bay, lens-mount interface.
@@ -645,7 +667,7 @@ Working hypotheses, to revisit after playtests:
 | Sunlight cuts range | Test outdoors in stage 1; add lens hoods |
 | Noise on the vest cable causes false hits | Filter power at each sensor; test with the full cable length |
 | First PCB has errors | Breadboard every circuit first; add test points; review gates |
-| PCB delays around Lunar New Year (early February 2027) | Order boards by mid-January or allow extra weeks |
+| PCB delays around Lunar New Year (early February 2027) | Order the carrier PCB by mid-January if the breadboard phases have passed; otherwise allow extra weeks. Never skip a phase to make the date |
 | Cable snags while running | Breakaway connector |
 | Gun mistaken for a weapon | Bright colors; play on private property |
 | Dev board on USB with the battery connected | Unplug the battery first, always |

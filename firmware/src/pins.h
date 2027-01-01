@@ -19,6 +19,6 @@ constexpr int kI2sBclk = 11;
 constexpr int kI2sLrc = 12;
 constexpr int kI2sDout = 13;
 constexpr int kAmpSd = 14;         // high = on (left channel), low = shutdown
-constexpr int kLaser = 42;         // 2N3904, 10 k pull-down
+constexpr int kLaser = 42;         // 2N4401, 10 k pull-down
 // V1 (unused for now): vibration 41, ST7789 SCK 40, MOSI 39, DC 47, backlight 21.
 }  // namespace pins

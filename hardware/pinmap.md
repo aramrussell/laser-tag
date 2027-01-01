@@ -44,7 +44,7 @@ One map for breadboard, MVP and V1, so pins don't move when the PCB comes. Built
 | I2S LRC (WS) | **12** | J1-18 | Out | I2S0 | | MVP |
 | I2S DIN (DOUT from ESP32) | **13** | J1-19 | Out | I2S0 | | MVP |
 | Amp SD (shutdown) | **14** | J1-20 | Out | GPIO | Low = amp off between sounds (no hiss, less idle current) | MVP |
-| Aim laser (2N3904 base, 1 kΩ) | **42** | J3-6 | Out | GPIO | Plain GPIO by default (MTMS only if pad JTAG is chosen by eFuse); no pull or glitch at reset | Breadboard |
+| Aim laser (2N4401 base, 1 kΩ) | **42** | J3-6 | Out | GPIO | Plain GPIO by default (MTMS only if pad JTAG is chosen by eFuse); no pull or glitch at reset | Breadboard |
 | Vibration motor (driver base/gate) | **41** | J3-7 | Out | LEDC PWM | PWM sets strength | V1 |
 | ST7789 SCK | **40** | J3-8 | Out | SPI2 (FSPI) via matrix | Screen pins together on J3 | V1 |
 | ST7789 MOSI (SDA) | **39** | J3-9 | Out | SPI2 | Weak pull-up at reset is harmless on a data line with CS tied low (screen ignores data before init) | V1 |

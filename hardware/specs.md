@@ -191,7 +191,7 @@ Source: [listing](https://www.aliexpress.com/item/3256805779589745.html) Descrip
 | Built-in resistor | Not stated | `UNVERIFIED — look at the back` |
 | Current | Not stated. Typically 20–30 mA at 5 V (plan assumes < 20 mA) | `UNVERIFIED — measure at 5 V` |
 
-2N3904 with 1 kΩ base (≈ 2.5 mA base) saturates fine at 30 mA. Dim with the series resistor as planned.
+2N4401 with 1 kΩ base (≈ 2.5 mA base) saturates fine at 30 mA; the 2N3904 also works. Dim with the series resistor as planned.
 
 ---
 
@@ -308,7 +308,7 @@ Sources: [onsemi 2N4401](https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf) · [
 | PD | 625 mW | 625 mW |
 | Pinout (TO-92 onsemi, flat face to you, leads down) | E B C | E B C |
 
-**Emitter backup: 2N2222**, if the eight 2N4401s run out (five guns need ten). [Fairchild PN2222A](https://ee6131b.mit.edu/document/pn2222a.pdf): VCE(sat) 0.3 V max and hFE 100–300 at 150 mA, switch-off about 0.3 µs, E B C. S8050 is next (0.5 A or more; E B C in most datasheets). The P2N2222A variant is C B E. The kit parts are unbranded, so these ratings are an assumption.
+**Emitter backup: 2N2222**, if the 2N4401s run out. [Fairchild PN2222A](https://ee6131b.mit.edu/document/pn2222a.pdf): VCE(sat) 0.3 V max and hFE 100–300 at 150 mA, switch-off about 0.3 µs, E B C. S8050 is next (0.5 A or more; E B C in most datasheets). The P2N2222A variant is C B E. The kit parts are unbranded, so these ratings are an assumption.
 
 All `datasheet`. On-hand parts may be other makers with different pinouts: **check each with the meter's hFE/diode test before soldering.**
 

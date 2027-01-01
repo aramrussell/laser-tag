@@ -130,7 +130,7 @@ for id, hdr, r, col, lane in (("A1", "J1-17", 7, "blue", 21.9), ("A2", "J1-18", 
     gpio(3, id, hdr, f"Rg{r}", col, lane)
 wire(3, "A5", "Rg12", "R+15", "red", "Amp VIN", [(25, 14), (30.5, 14)])
 wire(3, "A6", "Rh11", "R-15", "black", "Amp GND", [(26, 13.2), (31.5, 13.2)])
-npn(3, "L", "Q3", "2N3904", 25, "1 kΩ", 27, 28)
+npn(3, "L", "Q3", "2N4401", 25, "1 kΩ", 27, 28)
 wire(3, "L1w", ESP["J3-6"][2], "Ra30", "yellow", "GPIO 42 (J3-6)", [(6.3, 17), (6.3, 23.6), (12.6, 23.6), (12.6, 30)])
 two(3, "L3", "res", "47 Ω", "Rg27", "R+27", "Laser dimming: raise to dim")
 lead(3, "L3w", "Rf27", "red", "Laser red (+)", "R", "", [(24, 28.4)])

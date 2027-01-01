@@ -155,7 +155,7 @@ Fit the ESP32 and plug in USB. R+ should read about 4.6–5.1 V and M+ 3.3 V. If
 | ☐ | A4 | R-e3 | R-g10 | white wire | GPIO 14 (J1-20) |
 | ☐ | A5 | R-g12 | R+ rail, row 15 | red wire | Amp VIN |
 | ☐ | A6 | R-h11 | R− rail, row 15 | black wire | Amp GND |
-| ☐ | Q3 | C R-d25, B R-d26 | E R-d27 | 2N3904 | Flat side toward column e |
+| ☐ | Q3 | C R-d25, B R-d26 | E R-d27 | 2N4401 | Flat side toward column e |
 | ☐ | L1 | R-c30 | R-c26 | 1 kΩ | Base resistor |
 | ☐ | L2 | R-b26 | M− rail, row 27 | 10 kΩ | Pull-down |
 | ☐ | L5 | R-a27 | M− rail, row 28 | black wire | Emitter to GND |

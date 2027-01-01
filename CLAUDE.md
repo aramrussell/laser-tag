@@ -1,6 +1,6 @@
 # Laser tag: Claude instructions
 
-DIY ESP32-S3 IR laser tag, 2 guns, then 4. Stages: breadboard → MVP (perfboard, printed toy gun) → V1 (PCB, vest, screen) → V2 (attachments).
+DIY ESP32-S3 IR laser tag, 2 guns, then 4. Stages: breadboard → MVP (carrier PCB with plug-in modules, printed toy gun) → V1 (PCB with chips, vest, screen) → V2 (attachments).
 **[docs/plan.md](docs/plan.md) is the single source of truth**: rules, circuits, parts, tests, decisions. Read the relevant section before working. Record decisions, measurements and test results there, not here.
 Everything in the plan is a starting point, not a contract. Adapt it as we learn limits, needs and new ideas. Propose changes when something better turns up, and record what changed. Settled choices (plan §14) still need a reason to revisit.
 
@@ -16,7 +16,7 @@ Everything in the plan is a starting point, not a contract. Adapt it as we learn
 - IR shots: 56 kHz via RMT. Frame: team 2 bits, player 3, weapon 3, checksum 4. Own-team hits ignored.
 - Power: 2S 21700 → BMS → 3 A fuse → KCD1 → Mini560 5 V. Receivers on 3.3 V. IP2326 charger per gun.
 - **Unplug the battery whenever a dev board is on USB.** Never aim the laser at faces; dim it with a resistor, never in firmware.
-- MVP is iterative: basics first (beam emitter, Assault Rifle); the precision emitter and Marksman Rifle come last, before the V1 PCB.
+- MVP is iterative: basics first (beam emitter, Assault Rifle); the precision emitter and Marksman Rifle come last, before the V1 PCB. No perfboard: the carrier PCB is ordered only after breadboard phases 0–5 pass.
 - **Privacy:** treat the repo as public. No personal names, locations, emails, account links or local paths in files or commits.
 
 ## Sessions
