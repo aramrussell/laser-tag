@@ -46,7 +46,7 @@ No wiring. Run the bare boards on USB, not on the breadboard. Check the width an
 | ☐ | V1 | R+ rail, row 61 | L+ rail, row 61 | red wire | 5 V to the left rail |
 | ☐ | G1 | R− rail, row 61 | M− rail, row 59 | black wire | Join grounds |
 | ☐ | G2 | M− rail, row 60 | L− rail, row 61 | black wire | Join grounds |
-| ☐ | Q1 | C R-d37, B R-d38 | E R-d39 | 2N4401 | Flat side toward column e |
+| ☐ | Q1 | C R-d37, B R-d38 | E R-d39 | 2N2222 | Flat side toward column e |
 | ☐ | E1 | R-c42 | R-c38 | 220 Ω | Base resistor |
 | ☐ | E2 | R-b38 | M− rail, row 37 | 10 kΩ | Pull-down |
 | ☐ | E5 | R-a39 | M− rail, row 39 | black wire | Emitter to GND |

@@ -52,7 +52,7 @@ Each is a low-side NPN switch: load from +5V into the collector, emitter to GND,
 
 | # | From | To | Part | Note |
 |---|---|---|---|---|
-| E1 | **GPIO 4** (J1-4) | Q1 base | 220 Ω | Beam emitter, Q1 = 2N4401 |
+| E1 | **GPIO 4** (J1-4) | Q1 base | 220 Ω | Beam emitter, Q1 = 2N2222 or S8050. Meter the pins first: P2N2222A has C and E swapped |
 | E2 | Q1 base | GND | 10 kΩ | Pull-down |
 | E3 | +5V | TSAL6100 anode (long lead) | 22 Ω ½ W | ≈ 148 mA pulses |
 | E4 | TSAL6100 cathode (flat) | Q1 collector | wire | |
@@ -119,7 +119,7 @@ Two of these face each other 20–50 cm apart, each on its own USB cable (plan �
 
 ## Checks done (December 20)
 - **Pins:** every GPIO above matches [pinmap.md](../pinmap.md) (1, 2, 4–18, 42 and the J1/J3 header positions). None of 0, 3, 19, 20, 35–37, 45, 46 is used; 38/48 and 43/44 are left free. V1-only pins (21, 39, 40, 41, 47) aren't wired yet.
-- **Values:** all plan §5 values present: 2N4401 + 220 Ω + 22 Ω ½ W, 10 k pull-downs on every transistor drive (both emitters and the laser), 2N3904 + 1 k laser, 100 Ω + 4.7 µF per receiver, HCT125 + 330 Ω + 1000 µF, 1 kΩ trigger pull-up, 100 k / 33 k + 100 nF sense, 470 µF + 100 nF buck output, 39 Ω and BPW34 + 1 k on the rig.
+- **Values:** all plan §5 values present: emitter NPN + 220 Ω + 22 Ω ½ W, 10 k pull-downs on every transistor drive (both emitters and the laser), 2N3904 + 1 k laser, 100 Ω + 4.7 µF per receiver, HCT125 + 330 Ω + 1000 µF, 1 kΩ trigger pull-up, 100 k / 33 k + 100 nF sense, 470 µF + 100 nF buck output, 39 Ω and BPW34 + 1 k on the rig.
 - **Arithmetic:** sense 8.4 × 33/133 = 2.08 V (< 2.9 V ADC limit at 12 dB); emitter (5 − 1.45 − 0.3)/22 = 148 mA (TSAL6100 peak 200 mA); rig (4.7…5.0 − 1.4 − 0.3)/39 = 77–85 mA (< 100 mA continuous); laser base 2.6 mA for ≤ 30 mA load (β ≈ 12, saturated); TSOP output pulls up to its own filtered 3.3 V (safe for GPIO).
 - **Datasheet pinouts used:** TSOP38256, SN74HCT125N, TSAL6100, 2N4401/2N3904 (onsemi) from [specs.md](../specs.md).
 

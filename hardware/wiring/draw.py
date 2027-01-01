@@ -52,9 +52,9 @@ def emitter_load(r, note):
 def gun_drives():
     with schemdraw.Drawing(show=False) as d:
         elm.Label().at((0, 1.6)).label("IR beam emitter (GPIO 4)", fontsize=12)
-        npn_switch(d, "GPIO 4", "220Ω", emitter_load("22Ω ½W", ""), "2N4401", x=0)
+        npn_switch(d, "GPIO 4", "220Ω", emitter_load("22Ω ½W", ""), "2N2222", x=0)
         elm.Label().at((9, 1.6)).label("Precision emitter (GPIO 5, MVP late)", fontsize=12)
-        npn_switch(d, "GPIO 5", "220Ω", emitter_load("22Ω ½W", ""), "2N4401", x=9)
+        npn_switch(d, "GPIO 5", "220Ω", emitter_load("22Ω ½W", ""), "2N2222", x=9)
         elm.Label().at((18, 1.6)).label("Aim laser (GPIO 42)", fontsize=12)
         npn_switch(d, "GPIO 42", "1k", [
             lambda: elm.Resistor().down().label("47Ω+", loc="bottom").label("dimming", loc="top", fontsize=9),
@@ -290,7 +290,7 @@ def power():
 def rig():
     with schemdraw.Drawing(show=False) as d:
         elm.Label().at((0, 1.6)).label("Rig emitter (GPIO 4), 5V from USB", fontsize=12)
-        npn_switch(d, "GPIO 4", "220Ω", emitter_load("39Ω", ""), "2N4401", x=0)
+        npn_switch(d, "GPIO 4", "220Ω", emitter_load("39Ω", ""), "2N2222", x=0)
         elm.Label().at((10, 1.6)).label("BPW34 photodiode (GPIO 2)", fontsize=12)
         elm.Vdd().at((10, 0)).label("3V3")
         elm.Photodiode().down().reverse().label("BPW34", loc="bottom").label("cathode up", loc="top", fontsize=9)

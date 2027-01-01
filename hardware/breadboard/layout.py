@@ -62,7 +62,7 @@ def npn(phase, prefix, name, value, m, base_r, rail_10k, rail_e):
 def emitter(phase, ids, q, led, m, value, header, color, lane, rails):
     """IR emitter. ids are the five wiring-table IDs' numbers, offset for the precision copy."""
     e = [f"E{i}" for i in ids]
-    npn(phase, "E", q, "2N4401", m, "220 Ω", *rails)
+    npn(phase, "E", q, "2N2222", m, "220 Ω", *rails)
     for p, new in zip(PARTS[-3:], (e[0], e[1], e[4])):
         p["id"] = new
     gpio(phase, e[0] + "w", header, f"Re{m+5}", color, lane)

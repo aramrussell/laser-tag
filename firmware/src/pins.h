@@ -6,7 +6,7 @@
 namespace pins {
 constexpr int kBattery = 1;        // ADC1_CH0, 100k/33k divider
 constexpr int kPhotodiode = 2;     // ADC1_CH1, bench rig only
-constexpr int kIrTxBeam = 4;       // RMT TX, 2N4401
+constexpr int kIrTxBeam = 4;       // RMT TX, 2N2222
 constexpr int kIrTxPrecision = 5;  // RMT TX, MVP late
 constexpr int kIrRx[] = {6, 7, 15};  // RMT RX: gun, vest front, vest back
 constexpr int kTrigger = 16;       // external 1 kΩ pull-up, NO or NC (saved setting)

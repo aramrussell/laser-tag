@@ -139,7 +139,7 @@ GUN
      ┌─────────────────┬──────────────────┬────────────────┼───────────────────┬──────────────────┐
      ▼                 ▼                  ▼                ▼                   ▼                  ▼
   Beam IR emitter  Precision IR      WS2812B strip     MAX98357A +         Aim laser        V1: vibration,
-  (2N4401, MVP)    emitter (MVP)     via SN74HCT125N   4 Ω speaker         (2N3904)         ST7789 screen
+  (2N2222, MVP)    emitter (MVP)     via SN74HCT125N   4 Ω speaker         (2N3904)         ST7789 screen
 
   Power:  USB-C ─► IP2326 charger ─► BMS P+/P− ◄─ BMS ◄─ 2× 21700 (2S)
           BMS P+ ─► 3 A fuse ─► KCD1 switch ─► Mini560 5 V ─► 5 V loads + ESP32 5V pin
@@ -206,7 +206,7 @@ V1 hypothesis: 1 receiver on the gun, plus the 2 on the vest.
 ### Circuit values (checked against datasheets December 15)
 | Circuit | Parts | Notes |
 |---|---|---|
-| IR emitter (each of 2) | 2N4401 or PN2222, 220 Ω base, 22 Ω ½ W series from the regulated 5 V | About 130–160 mA pulses. TSAL6100: 100 mA continuous, 200 mA peak at 50% duty with pulses ≤100 µs (ours are about 9 µs); Vf 1.35 V typ, 1.6 V max at 100 mA. 2N4401: 600 mA, Vce(sat) 0.4 V max at 150 mA. The 2N3904 (200 mA) is too close to its limit; common TO-92 MOSFETs don't fully turn on from 3.3 V |
+| IR emitter (each of 2) | 2N2222 (or S8050, 2N4401), 220 Ω base, 22 Ω ½ W series from the regulated 5 V | About 130–160 mA pulses. TSAL6100: 100 mA continuous, 200 mA peak at 50% duty with pulses ≤100 µs (ours are about 9 µs); Vf 1.35 V typ, 1.6 V max at 100 mA. 2N4401: 600 mA, Vce(sat) 0.4 V max at 150 mA. The 2N3904 (200 mA) is too close to its limit; common TO-92 MOSFETs don't fully turn on from 3.3 V |
 | Bench rig emitter | Same transistor, 39 Ω | Lower current, for short range |
 | Laser | 2N3904, 1 kΩ base, plus a series dimming resistor (start at 47 Ω, go up) | Module draws under 20 mA. Dim with the fixed resistor, never in firmware |
 | IR receivers | 100 Ω + 4.7 µF on each receiver's supply | Vishay: 33 Ω–1 kΩ and >0.1 µF; filters buck switching noise |
@@ -326,7 +326,7 @@ Alignment: a 0.5 mm sideways LED offset moves the 100 mm beam about 25 cm at 50 
 
 Claude Code, on the computer, flashes both boards over USB, runs the tests, reads serial output and fixes the firmware unattended, until something physical needs testing.
 
-- **Rig:** two breadboard units facing each other, 20–50 cm apart, each on its own USB cable. No batteries. The IR LEDs run from USB 5 V through the 2N4401 with 39 Ω.
+- **Rig:** two breadboard units facing each other, 20–50 cm apart, each on its own USB cable. No batteries. The IR LEDs run from USB 5 V through the 2N2222 with 39 Ω.
 - **Simulated inputs:** serial commands for fire, reload, shield, mode, laser, and the team and return chords.
 - **Tests:**
   - Host-side unit tests for game logic (`firmware/test/`, PlatformIO `native`).
@@ -466,7 +466,8 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 | M3 bolts, various lengths | plenty, various lengths |
 | M3 nuts | plenty |
 | 21700 holders | print from [this design](https://www.printables.com/model/289705-high-current-1865021700-holders-with-integrated-sp); check length against the cells |
-| Breadboards, jumpers, perfboard | several |
+| Breadboards, jumpers | several |
+| Perfboard | none; buy one 7 × 9 cm double-sided (26 × 31 holes) per gun plus a spare. The MVP circuit passed a rough test fit with the buck and battery parts off the board |
 | USB-C cables | 2 |
 
 **Electronics**
@@ -479,7 +480,7 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 | Six-pin slide switches | 2 |
 | 3 A blade fuses, standard size | plenty |
 | ST7789 2.0" 240×320 TFT (V1) | 1 |
-| Transistors: PN2222, PN2907, 2N3055, 2N3904, 2N3906, 2N5457, 2N4401, 2N4403 | assorted |
+| Transistors, counted from the kit lists January 1, 2027 | 2N2222 6, S8050 5 (emitters); 2N3904 14 (laser, later vibration). Enough for 5 guns, which need 10, 5 and 5. No 2N4401 in those kits |
 | Resistors and capacitors | assume all needed values, incl. 39 Ω (bench rig), 22 Ω ½ W, 1000 µF and 470 µF 10 V |
 
 ### Per-gun bill of materials (MVP)
@@ -487,7 +488,7 @@ The SN74HCT125N replaced the planned SN74AHCT125N (out of stock); same pinout an
 |---|---|
 | ESP32-S3 board | 1 |
 | TSOP38256 receivers | 3 |
-| TSAL6100 + 2N4401 + 220 Ω + 22 Ω ½ W | 2 (beam, then precision late in the MVP) |
+| TSAL6100 + 2N2222 or S8050 + 220 Ω + 22 Ω ½ W | 2 (beam, then precision late in the MVP) |
 | Laser module + 2N3904 + 1 kΩ + dimming resistor | 1 |
 | SN74HCT125N + 330 Ω + 1000 µF | 1 |
 | WS2812B LEDs | 28 |
